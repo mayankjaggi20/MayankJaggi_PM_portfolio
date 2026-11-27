@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mayank Jaggi, Technical Product Manager</title>
+<meta name="description" content="Mayank Jaggi: technical product manager with 7.5 years in B2B SaaS and enterprise tech. Deloitte, Akamai, IIM Ahmedabad, Aekot.">
+<meta property="og:title" content="Mayank Jaggi, Technical Product Manager">
+<meta property="og:description" content="Engineer turned product manager. B2B SaaS, GenAI and enterprise workflows.">
+<!-- After hosting, change og:image to the full URL, e.g. https://yourdomain.com/mayank.jpg, so link previews on LinkedIn and WhatsApp show your photo -->
+<meta property="og:image" content="mayank.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231C2420'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' text-anchor='middle' fill='%23F0B43C'%3EMJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EEF0EA; --paper-2:#E3E7DE; --card:#F7F8F4;
+    --ink:#1C2420; --muted:#56625B; --line:#C9D0C5;
+    --cobalt:#2C46C9; --marigold:#F0B43C;
+    --serif:"Young Serif", Georgia, serif;
+    --sans:"Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:var(--cobalt);text-underline-offset:3px;text-decoration-thickness:1px}
+  :focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:4px}
+  p{margin:0 0 1em}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.15;margin:0}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+  .skip{position:absolute;left:-999px}
+  .skip:focus{left:16px;top:12px;background:var(--ink);color:var(--paper);padding:8px 12px;z-index:30}
+  .icon{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  /* Nav */
+  .nav{position:sticky;top:0;z-index:10;background:rgba(238,240,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:24px}
+  .nav .mark{font-family:var(--serif);font-size:20px;color:var(--ink);text-decoration:none}
+  .nav ul{list-style:none;display:flex;gap:24px;margin:0;padding:0;font-size:15px}
+  .nav ul a{color:var(--muted);text-decoration:none}
+  .nav ul a:hover{color:var(--ink)}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer;font-family:inherit}
+  .pill.dark{background:var(--ink);color:var(--paper)}
+  .pill.dark:hover{background:var(--cobalt);border-color:var(--cobalt)}
+  .pill:not(.dark):hover{background:var(--ink);color:var(--paper)}
+  .nav .pill{padding:7px 14px}
+
+  /* Hero */
+  .hero{padding:64px 0 48px}
+  .hero .grid{display:grid;grid-template-columns:320px 1fr;gap:64px;align-items:center}
+  .portrait{position:relative}
+  .portrait .frame{aspect-ratio:1;border-radius:50%;overflow:hidden;border:1.5px solid var(--ink);background:var(--paper-2)}
+  .portrait img{width:100%;height:100%;object-fit:cover}
+  .portrait .tag{position:absolute;right:-6px;bottom:22px;background:var(--marigold);font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1.5px solid var(--ink);transform:rotate(-5deg)}
+  .hero .role{font-size:17px;font-weight:600;color:var(--muted);margin-bottom:10px}
+  .hero h1{font-size:clamp(36px,5vw,60px);letter-spacing:-.01em;max-width:17ch}
+  .hero .lede{font-size:19px;color:var(--muted);max-width:58ch;margin:22px 0 28px}
+  .hero .lede b{color:var(--ink);font-weight:600}
+  .actions{display:flex;flex-wrap:wrap;gap:10px}
+
+  /* Logo strip */
+  .logos{margin-top:56px;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:20px 40px;flex-wrap:wrap}
+  .logos .lbl{font-size:14px;color:var(--muted);margin-right:4px}
+  .logo{height:36px;display:flex;align-items:center}
+  .logo img{height:100%;width:auto;max-width:150px;object-fit:contain;filter:grayscale(1);opacity:.85}
+  .logo .tile{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;color:var(--ink);white-space:nowrap}
+  .logo .tile i{font-style:normal;width:36px;height:36px;border-radius:9px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-family:var(--serif);font-size:17px}
+  .clients{font-size:14px;color:var(--muted);margin-top:14px}
+  .clients b{color:var(--ink);font-weight:600}
+
+  /* Sections */
+  section{padding:76px 0}
+  .head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px}
+  .head h2{font-size:clamp(28px,3.2vw,38px)}
+  .head p{margin:0;color:var(--muted);max-width:46ch}
+
+  /* Journey */
+  .journey{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:j}
+  .journey li{position:relative;padding:0 24px 0 0}
+  .journey li::before{content:"";display:block;height:2px;background:var(--ink);margin:0 0 22px 18px}
+  .journey li:last-child::before{background:linear-gradient(90deg,var(--ink) 40%,transparent)}
+  .journey .dot{position:absolute;top:-8px;left:0;width:18px;height:18px;border-radius:50%;border:2px solid var(--ink);background:var(--paper)}
+  .journey li.now .dot{background:var(--marigold)}
+  .journey .when{font-size:14px;color:var(--muted)}
+  .journey h3{font-size:22px;margin:2px 0 4px}
+  .journey .gain{font-weight:600;font-size:15px;margin-bottom:8px}
+  .journey p{font-size:15px;color:var(--muted);margin:0}
+
+  /* Product cards */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--card);border:1.5px solid var(--ink);border-radius:20px;padding:28px;display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:transform .15s ease, box-shadow .15s ease}
+  .card:hover{transform:translateY(-3px);box-shadow:0 6px 0 var(--ink)}
+  .card .num{font-family:var(--serif);font-size:54px;line-height:1;align-self:flex-start;background:linear-gradient(transparent 62%,var(--marigold) 62%,var(--marigold) 92%,transparent 92%);padding:0 4px;margin-left:-4px}
+  .card .metric{font-size:14px;color:var(--muted);margin:8px 0 22px}
+  .card h3{font-size:24px;margin-bottom:6px}
+  .card .one{font-size:15px;color:var(--muted);margin:0 0 18px}
+  .card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;margin-bottom:18px}
+  .card .tags span{font-size:12.5px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+  .card .open{font-weight:600;font-size:15px;color:var(--cobalt);display:flex;align-items:center;gap:6px}
+  .more{margin-top:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:24px;border-radius:20px;background:var(--paper-2)}
+  .more b{display:block;font-weight:600}
+  .more span{font-size:14px;color:var(--muted)}
+  .more .ttl{grid-column:1/-1;font-family:var(--serif);font-size:19px}
+
+
+  .range{margin-top:16px;display:grid;gap:10px}
+  .range > div{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .range .lbl{font-size:14px;color:var(--muted);width:120px}
+  .range .chip{font-size:14px;font-weight:500;padding:4px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+  .range .names{font-size:14px;font-weight:500}
+  .rows{display:grid;gap:16px}
+  .prow{display:grid;grid-template-columns:1.05fr 1.6fr 200px;gap:32px;background:var(--card);border:1.5px solid var(--ink);border-radius:20px;padding:28px 30px;align-items:start}
+  .pid h3{font-size:25px;margin-bottom:6px}
+  .pid p{font-size:15px;color:var(--muted);margin:0 0 14px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:12.5px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+  .pts{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
+  .pts li{display:grid;grid-template-columns:76px 1fr;gap:10px}
+  .pts b{font-weight:600}
+  .pm{display:flex;flex-direction:column;align-items:flex-end;text-align:right;border-left:1px dashed var(--line);padding-left:24px;min-height:100%}
+  .pm .num{font-family:var(--serif);font-size:52px;line-height:1;background:linear-gradient(transparent 62%,var(--marigold) 62%,var(--marigold) 92%,transparent 92%);padding:0 4px}
+  .pm .metric{font-size:14px;color:var(--muted);margin:8px 0 18px}
+  .lnk{background:none;border:0;padding:0;font:inherit;font-weight:600;font-size:15px;color:var(--cobalt);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;margin-top:auto}
+  .lnk.sub{margin-top:8px;color:var(--muted);font-weight:500;font-size:14px}
+  .lnk .icon{width:17px;height:17px}
+  .more a{color:var(--ink);text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+  .more a:hover{color:var(--cobalt)}
+  .more a .icon{width:15px;height:15px}
+  .take .th{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+  .take .th .logo{height:44px;width:44px;flex:none}
+  .take .th .logo .tile i{width:44px;height:44px;border-radius:11px;font-size:18px}
+  .take .th .logo img{max-width:44px;filter:none;opacity:1}
+  .take .th .why{margin:0}
+
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .how{background:var(--paper-2);padding:64px 0}
+  .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .pr{border-top:2px solid var(--ink);padding-top:20px}
+  .pr .big{font-family:var(--serif);font-size:clamp(22px,2.3vw,28px);line-height:1.2;margin:0 0 14px}
+  .pr .proof{font-size:15px;color:var(--muted);margin:0}
+  .sketch{width:100%;max-width:240px;height:auto;margin:0 0 14px;display:block}
+
+  .notes{display:grid;gap:0;border-top:1.5px solid var(--ink)}
+  .note{display:grid;grid-template-columns:340px 1fr;gap:40px;padding:26px 0;border-bottom:1px solid var(--line)}
+  .note h3{font-size:26px}
+  .note p{margin:0;color:var(--muted);max-width:62ch}
+  /* Case study dialog */
+  dialog{border:1.5px solid var(--ink);border-radius:22px;padding:0;max-width:820px;width:calc(100% - 32px);background:var(--card);color:var(--ink);max-height:88vh}
+  dialog::backdrop{background:rgba(28,36,32,.55)}
+  .dlg{padding:40px 44px 36px;overflow:auto;max-height:88vh}
+  .dlg .x{position:sticky;top:0;float:right;margin:-16px -20px 0 0;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card);cursor:pointer;display:grid;place-items:center}
+  .dlg .kind{color:var(--muted);margin:6px 0 20px}
+  .dlg h2{font-size:34px}
+  .stats{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+  .stats div{background:var(--paper-2);border-radius:12px;padding:12px 16px;font-size:14px;color:var(--muted)}
+  .stats b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;color:var(--ink)}
+  .pdo{display:grid;grid-template-columns:110px 1fr;gap:12px 22px;margin:0}
+  .pdo dt{font-weight:600;font-size:15px;padding-top:2px}
+  .pdo dd{margin:0}
+  .options{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .options li{display:flex;justify-content:space-between;gap:16px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;color:var(--muted)}
+  .options li span{font-size:13px;text-align:right}
+  .options li.chosen{border:1.5px solid var(--ink);color:var(--ink);font-weight:600;background:#fff}
+  .options li.chosen span{font-weight:400;color:var(--muted)}
+  .options li.chosen{justify-content:flex-start;gap:10px}
+  .options li.chosen::before{content:"✓";color:var(--cobalt)}
+  .options li.chosen span{margin-left:auto}
+
+
+  /* Before Aekot */
+  .past{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .co{background:var(--card);border:1.5px solid var(--ink);border-radius:22px;padding:30px;display:flex;flex-direction:column}
+  .co header{display:flex;gap:16px;align-items:center;margin-bottom:22px}
+  .co .logo{height:52px;width:52px;flex:none}
+  .co .logo .tile i{width:52px;height:52px;font-size:20px;border-radius:13px}
+  .co .logo img{max-width:52px}
+  .co h3{font-size:26px}
+  .co header span{font-size:14px;color:var(--muted)}
+  .wins{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px 22px}
+  .wins b{display:block;font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1;margin-bottom:4px}
+  .wins span{font-size:14px;color:var(--muted);display:block}
+  .co header{margin-bottom:14px}
+  .role-line{font-size:15px;margin:0 0 22px}
+  .co-link{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+  .co-link:hover{color:var(--cobalt)}
+  .co-link .icon{width:17px;height:17px;color:var(--muted)}
+  .also-line{font-size:14px;color:var(--muted);margin:-6px 0 18px}
+  .quote{margin:auto 0 0;padding:18px 0 0;border-top:1px dashed var(--line);font-family:var(--serif);font-size:17px;line-height:1.5}
+  .quote cite{display:block;font-family:var(--sans);font-style:normal;font-size:14px;color:var(--muted);margin-top:8px}
+  .award{margin-top:16px;align-self:flex-start;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--marigold)}
+  /* Side project */
+  .side{background:var(--ink);color:var(--paper);border-radius:22px;padding:40px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+  .side .k{font-size:14px;color:var(--marigold);font-weight:600;margin-bottom:8px}
+  .side h3{font-size:30px;margin-bottom:12px}
+  .side p{color:#C9D2CB;margin:0;max-width:52ch}
+  .side-link{margin-top:20px;border-color:var(--marigold);color:var(--marigold)}
+  .side-link:hover{background:var(--marigold)!important;color:var(--ink)!important}
+  .flow{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .flow li{border:1px solid #3A4740;border-radius:12px;padding:11px 16px;font-size:15px;display:flex;justify-content:space-between;gap:12px;color:#E6EBE6}
+  .flow li span{color:#8E9B93}
+  .flow li.out{border-color:var(--marigold);color:var(--marigold)}
+
+  /* Recommendations */
+  .recs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .rec{margin:0;padding:26px;border-radius:18px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+  .rec blockquote{margin:0 0 20px;font-family:var(--serif);font-size:18px;line-height:1.5}
+  .rec blockquote::before{content:"“";display:block;font-size:48px;line-height:.6;color:var(--marigold);margin-bottom:10px}
+  .rec figcaption{margin-top:auto;font-size:14px;color:var(--muted);display:flex;gap:12px;align-items:center}
+  .rec figcaption i{font-style:normal;width:40px;height:40px;border-radius:50%;background:var(--paper-2);display:grid;place-items:center;font-weight:700;color:var(--ink);flex:none}
+  .rec figcaption b{display:block;color:var(--ink);font-weight:600}
+  details.all{margin-top:18px}
+  details.all summary{cursor:pointer;font-weight:600;color:var(--cobalt);list-style:none;display:inline-flex;gap:6px;align-items:center}
+  details.all summary::-webkit-details-marker{display:none}
+  details.all[open] summary .chev{transform:rotate(180deg)}
+  details.all .recs{margin-top:20px}
+
+  /* Admire */
+  .admire{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .take{border:1.5px solid var(--ink);border-radius:20px;padding:28px}
+  .take h3{font-size:24px}
+  .take .why{color:var(--muted);font-size:15px;margin:2px 0 16px}
+  .take h4{font-size:14px;margin:14px 0 6px;font-weight:600}
+  .take ul{margin:0;padding-left:18px;font-size:15.5px}
+  .take li{margin-bottom:5px}
+  .take p{margin:0;font-size:15.5px}
+
+  /* Bottom band: life + education */
+  .band{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+  .life{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .life li{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+  .life .ic{width:44px;height:44px;border-radius:12px;background:var(--ink);color:var(--marigold);display:grid;place-items:center;flex:none}
+  .life .ic .icon{width:24px;height:24px}
+  .life b{display:block;font-weight:600}
+  .life b + span{display:block;font-size:14px;color:var(--muted)}
+  .lifeintro{color:var(--muted);margin-bottom:20px}
+  .edu{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:14px}
+  .edu li{display:flex;gap:16px;align-items:center}
+  .edu .logo{height:48px;width:48px;flex:none}
+  .edu .logo .tile i{width:48px;height:48px;font-size:20px;border-radius:12px}
+  .edu .logo img{max-width:48px}
+  .edu b{display:block;font-weight:600}
+  .edu b + span{display:block;font-size:14px;color:var(--muted)}
+  .small h4{font-size:14px;font-weight:600;margin:0 0 6px}
+  .small ul{margin:0 0 16px;padding-left:18px;font-size:15px;color:var(--muted)}
+
+
+  .next{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .next li{padding:28px;border-radius:20px;border:1.5px solid var(--ink);background:var(--card)}
+  .next .ic{width:48px;height:48px;border-radius:13px;background:var(--marigold);display:grid;place-items:center;margin-bottom:18px;border:1.5px solid var(--ink)}
+  .next .ic .icon{width:24px;height:24px}
+  .next h3{font-size:23px;margin-bottom:8px}
+  .next p{margin:0;font-size:15.5px;color:var(--muted)}
+  /* Contact */
+  .contact{background:var(--ink);color:var(--paper);padding:80px 0 40px;margin-top:20px}
+  .contact h2{font-size:clamp(34px,4.6vw,56px);max-width:16ch;margin-bottom:28px}
+  .contact .pill{border-color:var(--paper);color:var(--paper)}
+  .contact .pill.dark{background:var(--marigold);border-color:var(--marigold);color:var(--ink)}
+  .contact .pill:not(.dark):hover{background:var(--paper);color:var(--ink)}
+  .contact footer{margin-top:64px;padding-top:20px;border-top:1px solid #3A4740;font-size:14px;color:#8E9B93;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  @media (prefers-reduced-motion:no-preference){
+    .hero .portrait,.hero h1,.hero .lede,.hero .actions{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+    .hero h1{animation-delay:.06s}.hero .lede{animation-delay:.12s}.hero .actions{animation-delay:.18s}
+    .portrait .tag{animation:pop .5s .75s cubic-bezier(.3,1.6,.5,1) both}
+    @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+    @keyframes pop{from{opacity:0;transform:rotate(-5deg) scale(.6)}to{opacity:1;transform:rotate(-5deg) scale(1)}}
+  }
+  @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+
+  @media (max-width:960px){
+    .nav ul{display:none}
+    .hero .grid{grid-template-columns:1fr;gap:32px}
+    .portrait{max-width:220px}
+    .journey{grid-template-columns:1fr 1fr;gap:36px 0}
+    .prow{grid-template-columns:1fr;gap:18px}
+    .pm{align-items:flex-start;text-align:left;border-left:0;border-top:1px dashed var(--line);padding:16px 0 0}
+    .more{grid-template-columns:1fr 1fr}
+    .side,.band,.admire,.past{grid-template-columns:1fr}
+    .recs,.next,.principles,.note{grid-template-columns:1fr}
+    .note{gap:10px}
+    .principles{gap:28px}
+    .head{flex-direction:column;align-items:flex-start}
+  }
+  @media (max-width:560px){
+    body{font-size:16px}
+    .wrap{padding:0 20px}
+    section{padding:56px 0}
+    .journey,.more,.life{grid-template-columns:1fr}
+    .wins{gap:16px 14px}
+    .wins b{font-size:24px}
+    .dlg{padding:28px 22px}
+    .pdo{grid-template-columns:1fr;gap:2px}
+    .pts li{grid-template-columns:1fr;gap:0}
+    .pdo dd{margin-bottom:14px}
+    .options li{flex-direction:column;gap:2px}
+    .options li span{text-align:left}
+    .options li.chosen::before{display:none}
+    .side{padding:28px}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Reusable icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10h6M9 13.5h4"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0M16 4.5a3.2 3.2 0 0 1 0 6.4M18 14a6 6 0 0 1 3 6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></symbol>
+  <symbol id="i-run" viewBox="0 0 24 24"><circle cx="15" cy="4.5" r="1.8"/><path d="m8 21 3-6 3 2v5M6 11l3-3 4 1 2 4 3 1M11 15l2-6"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M10.5 13.5 3 11l1.5-1.5 8 .5 4.5-5a2 2 0 0 1 3 3l-5 4.5.5 8L14 22l-2.5-7.5L8 18v3l-1.5 1L5 18l-4-1.5L2 15h3z"/></symbol>
+</svg>
+
+<nav class="nav" aria-label="Primary">
+  <div class="wrap">
+    <a class="mark" href="#top">Mayank Jaggi</a>
+    <ul>
+      <li><a href="#journey">Journey</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#before">Deloitte and Akamai</a></li>
+      <li><a href="#recommendations">Recommendations</a></li>
+      <li><a href="#notes">Notes</a></li>
+      <li><a href="#next">What I want next</a></li>
+    </ul>
+    <a class="pill dark" href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="grid">
+      <div class="portrait">
+        <div class="frame">
+          <img src="mayank.jpg" alt="Mayank Jaggi" width="800" height="800">
+        </div>
+        <span class="tag">Open to PM roles</span>
+      </div>
+      <div>
+        <div class="role">Technical Product Manager, Bengaluru</div>
+        <h1>I turn complex business workflows into products people actually use.</h1>
+        <p class="lede"><b>7.5 years in B2B SaaS and enterprise tech</b>, at a Big Four firm, a 9,000-person tech company and a Salesforce partner building its own products. Most of my work is in <b>insurance and media</b>. Engineer turned PM, with a <b>B.Tech in Computer Science from VIT Vellore</b> and an <b>MBA from IIM Ahmedabad</b>.</p>
+        <div class="actions">
+          <a class="pill dark" href="mailto:mayank.jaggi20@gmail.com"><svg class="icon"><use href="#i-mail"/></svg>Email me</a>
+          <a class="pill" href="https://linkedin.com/in/jaggimayank" target="_blank" rel="noopener"><svg class="icon"><use href="#i-ext"/></svg>LinkedIn</a>
+          <a class="pill" href="https://wa.me/919944363688?text=Hi%20Mayank%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener"><svg class="icon"><use href="#i-chat"/></svg>WhatsApp</a>
+          <a class="pill" href="tel:+919944363688"><svg class="icon"><use href="#i-phone"/></svg>+91 99443 63688</a>
+          <a class="pill" href="resume.pdf" download><svg class="icon"><use href="#i-down"/></svg>Resume</a>
+        </div>
+      </div>
+    </div>
+
+    <!--
+      LOGOS: drop official logo files into the logos/ folder with these names
+      (aekot.png, akamai.png, deloitte.png, iima.png, vit.png). PNG or SVG with a
+      transparent background works best; update the extension below if you use SVG.
+      Until a file exists, a neat name tile shows instead.
+    -->
+    <div class="logos" aria-label="Where I've worked and studied">
+      <span class="lbl">Worked and studied at</span>
+      <div class="logo" data-name="Aekot" data-mono="A"><img src="logos/aekot.png" alt="Aekot"></div>
+      <div class="logo" data-name="Akamai" data-mono="Ak"><img src="logos/akamai.png" alt="Akamai Technologies"></div>
+      <div class="logo" data-name="Deloitte" data-mono="D"><img src="logos/deloitte.png" alt="Deloitte"></div>
+      <div class="logo" data-name="IIM Ahmedabad" data-mono="IIM"><img src="logos/iima.png" alt="IIM Ahmedabad"></div>
+      <div class="logo" data-name="VIT Vellore" data-mono="V"><img src="logos/vit.png" alt="VIT Vellore"></div>
+    </div>
+    <div class="range">
+      <div><span class="lbl">Industries</span><span class="chip">Insurance</span><span class="chip">Media and entertainment</span><span class="chip">Enterprise tech</span></div>
+      <div><span class="lbl">Company size</span><span class="chip">Big Four consultancy</span><span class="chip">9,000-person tech company</span><span class="chip">Growing product company</span></div>
+      <div><span class="lbl">Clients</span><span class="names">Disney, 20th Century Fox, Electronic Arts, NYSIF and a US insurance group</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- JOURNEY -->
+<section id="journey">
+  <div class="wrap">
+    <div class="head">
+      <h2>How I got here</h2>
+      <p>Each step added a layer: technology, product, business, then leadership.</p>
+    </div>
+    <ol class="journey">
+      <li>
+        <span class="dot"></span>
+        <div class="when">2018 to 2022</div>
+        <h3>Deloitte</h3>
+        <div class="gain">Technology and stakeholders</div>
+        <p>B2B SaaS on Salesforce for media and insurance clients like Disney, Fox, EA and NYSIF.</p>
+      </li>
+      <li>
+        <span class="dot"></span>
+        <div class="when">2022 to 2023</div>
+        <h3>Akamai</h3>
+        <div class="gain">Building products in-house</div>
+        <p>Saw how a 9,000-person tech company builds for its own people.</p>
+      </li>
+      <li>
+        <span class="dot"></span>
+        <div class="when">2023 to 2024</div>
+        <h3>IIM Ahmedabad</h3>
+        <div class="gain">A business lens on the tech</div>
+        <p>Unit economics and strategy, now behind every build-vs-buy call I make.</p>
+      </li>
+      <li class="now">
+        <span class="dot"></span>
+        <div class="when">2024 to now</div>
+        <h3>Aekot</h3>
+        <div class="gain">Leading product and learning AI</div>
+        <p>Senior Manager, Product. Shaping the move from consulting to our own products, leading teams of 4 to 5, most of it with GenAI inside.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="wrap">
+    <div class="head">
+      <h2>Products I've led</h2>
+      <p>The problem, my call and the result for each. Open the full case study for the options I weighed and what I cut.</p>
+    </div>
+    <div class="rows">
+
+      <article class="prow">
+        <div class="pid">
+          <h3>AI quoting training simulator</h3>
+          <p>Practice environment where new insurance assistants learn quoting before touching live client work.</p>
+          <svg class="sketch" viewBox="0 0 240 120" aria-hidden="true">
+            <rect x="1" y="1" width="238" height="118" rx="12" fill="#fff" stroke="#1C2420" stroke-width="1.5"/>
+            <text x="16" y="24" font-family="Public Sans, sans-serif" font-size="11" font-weight="600" fill="#1C2420">Practice quote</text>
+            <rect x="16" y="36" width="120" height="14" rx="4" fill="#E3E7DE"/><rect x="16" y="58" width="120" height="14" rx="4" fill="#E3E7DE"/><rect x="16" y="80" width="80" height="14" rx="4" fill="#E3E7DE"/>
+            <rect x="152" y="36" width="72" height="58" rx="10" fill="#F0B43C" stroke="#1C2420" stroke-width="1.5"/>
+            <path d="M176 66l8 8 16-18" fill="none" stroke="#1C2420" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="tags"><span>Insurance</span><span>GenAI</span><span>0 to 1</span></span>
+        </div>
+        <ul class="pts">
+          <li><b>Problem</b>New assistants learned on live work, flooding trainers with questions and letting errors reach production.</li>
+          <li><b>My call</b>Pitched a simulator to the client CEO over more docs or shadowing; shipped in 2 months.</li>
+          <li><b>Result</b>Trainer queries down 50% across 20 new assistants a month; closed a $20K sale.</li>
+        </ul>
+        <div class="pm">
+          <span class="num">−80%</span>
+          <span class="metric">production errors, client reported</span>
+          <button class="lnk" data-open="case-sim" aria-haspopup="dialog">Read case study <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </div>
+      </article>
+
+      <article class="prow">
+        <div class="pid">
+          <h3>Internal Assist</h3>
+          <p>Agentforce agent that gives support reps proven fixes from past cases, with the source and a confidence score.</p>
+          <svg class="sketch" viewBox="0 0 240 120" aria-hidden="true">
+            <rect x="1" y="1" width="238" height="118" rx="12" fill="#fff" stroke="#1C2420" stroke-width="1.5"/>
+            <rect x="120" y="14" width="104" height="22" rx="11" fill="#E3E7DE"/>
+            <rect x="16" y="46" width="160" height="56" rx="12" fill="#F7F8F4" stroke="#1C2420" stroke-width="1.2"/>
+            <rect x="28" y="58" width="120" height="7" rx="3.5" fill="#56625B"/><rect x="28" y="71" width="96" height="7" rx="3.5" fill="#56625B"/>
+            <rect x="28" y="85" width="56" height="12" rx="6" fill="#F0B43C"/>
+            <text x="34" y="94" font-family="Public Sans, sans-serif" font-size="8" font-weight="600" fill="#1C2420">Source</text>
+            <circle cx="200" cy="74" r="18" fill="none" stroke="#2C46C9" stroke-width="3" stroke-dasharray="85 113" transform="rotate(-90 200 74)"/>
+          </svg>
+          <span class="tags"><span>GenAI</span><span>RAG</span><span>Responsible AI</span></span>
+        </div>
+        <ul class="pts">
+          <li><b>Problem</b>Reps lost time searching articles and cases, then fell back on senior colleagues.</li>
+          <li><b>My call</b>Built on Agentforce to reuse record permissions; never answers from model training data; cut sentiment and multi-language from the MVP.</li>
+          <li><b>Result</b>MVP in 1 month with access, PII and human-review guardrails.</li>
+        </ul>
+        <div class="pm">
+          <span class="num">1 mo</span>
+          <span class="metric">kickoff to MVP</span>
+          <button class="lnk" data-open="case-ia" aria-haspopup="dialog">Read case study <svg class="icon"><use href="#i-arrow"/></svg></button>
+          <a class="lnk sub" href="https://www.aekot.com/products/internal-assist" target="_blank" rel="noopener">Product page <svg class="icon"><use href="#i-ext"/></svg></a>
+        </div>
+      </article>
+
+      <article class="prow">
+        <div class="pid">
+          <h3>Todorocket</h3>
+          <p>In-house project tracker that replaced Jira across the company.</p>
+          <svg class="sketch" viewBox="0 0 240 120" aria-hidden="true">
+            <rect x="1" y="1" width="238" height="118" rx="12" fill="#fff" stroke="#1C2420" stroke-width="1.5"/>
+            <g font-family="Public Sans, sans-serif" font-size="9" font-weight="600" fill="#56625B"><text x="16" y="22">To do</text><text x="92" y="22">Doing</text><text x="168" y="22">Done</text></g>
+            <rect x="16" y="30" width="60" height="22" rx="6" fill="#E3E7DE"/><rect x="16" y="58" width="60" height="22" rx="6" fill="#E3E7DE"/><rect x="16" y="86" width="60" height="22" rx="6" fill="#E3E7DE"/>
+            <rect x="92" y="30" width="60" height="22" rx="6" fill="#F0B43C" stroke="#1C2420" stroke-width="1.2"/><rect x="92" y="58" width="60" height="22" rx="6" fill="#E3E7DE"/>
+            <rect x="168" y="30" width="56" height="22" rx="6" fill="#1C2420"/><rect x="168" y="58" width="56" height="22" rx="6" fill="#1C2420"/><rect x="168" y="86" width="56" height="22" rx="6" fill="#1C2420"/>
+          </svg>
+          <span class="tags"><span>Build vs buy</span><span>Internal tool</span><span>Adoption</span></span>
+        </div>
+        <ul class="pts">
+          <li><b>Problem</b>Jira's per-seat licence costs grew with every hire, while teams used only a small core.</li>
+          <li><b>My call</b>Built a focused tool over switching vendors; cut charts, reporting and multi-board from v1.</li>
+          <li><b>Result</b>Launched with a team of 5 in 2 months; no per-seat licences.</li>
+        </ul>
+        <div class="pm">
+          <span class="num">25+</span>
+          <span class="metric">projects running on it</span>
+          <button class="lnk" data-open="case-todo" aria-haspopup="dialog">Read case study <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="more">
+      <div class="ttl">More products I've shipped</div>
+      <div><b><a href="https://www.aekot.com/products/orgshield" target="_blank" rel="noopener">OrgShield <svg class="icon"><use href="#i-ext"/></svg></a></b><span>One security score for a Salesforce org, built from checks across six domains. MVP in 4 weeks; ~90% less estimated review effort in pilots.</span></div>
+      <div><b><a href="https://www.aekot.com/products/gdrive-integrator" target="_blank" rel="noopener">GDrive Integrator <svg class="icon"><use href="#i-ext"/></svg></a></b><span>Backs up Salesforce files to Google Drive, still opening from the record. Turned a one-client fix into a product; 99% job success.</span></div>
+      <div><b>VA operations platform</b><span>Grew an insurer's HR, payroll and billing platform to 10+ modules over 39 sprints. Client renewed and expanded.</span></div>
+      <div><b>Learning platform</b><span>Replaced a platform taking 20% of revenue. Team of 4, live in 3 months.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW I WORK -->
+<section id="how" class="how" style="margin-bottom:76px">
+  <div class="wrap">
+    <h2 class="sr">How I work</h2>
+    <div class="principles">
+      <div class="pr">
+        <p class="big">Find the real gap, not the requested feature.</p>
+        <p class="proof">Trainers asked for help with repeat questions. The real gap was that new assistants had nowhere safe to practise, so I built a simulator instead of more docs.</p>
+      </div>
+      <div class="pr">
+        <p class="big">Cut on purpose, then ship.</p>
+        <p class="proof">Every v1 I've led dropped something deliberately: reporting from Todorocket, sentiment analysis from Internal Assist. Shipping in weeks beat shipping everything.</p>
+      </div>
+      <div class="pr">
+        <p class="big">Say what the number really means.</p>
+        <p class="proof">If a result is client-reported or a before-and-after comparison, I say so. If there's no adoption data yet, I say that too.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE AEKOT -->
+<section id="before" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <h2>Before Aekot</h2>
+      <p>Where I learned to build, integrate and manage stakeholders.</p>
+    </div>
+    <div class="past">
+      <article class="co">
+        <header>
+          <div class="logo" data-name="" data-mono="D"><img src="logos/deloitte.png" alt=""></div>
+          <div><h3><a class="co-link" href="https://www.deloitte.com" target="_blank" rel="noopener">Deloitte <svg class="icon"><use href="#i-ext"/></svg></a></h3><span>Analyst to Consultant, Bengaluru. Aug 2018 to Mar 2022</span></div>
+        </header>
+        <p class="role-line">Built Salesforce products and integrations for global insurance and media clients, growing from developer to leading a 3-person team and acting as client point of contact.</p>
+        <ul class="wins">
+          <li><b>&lt;5 min</b><span>quote requests for NYSIF, a top-10 US workers' comp carrier</span></li>
+          <li><b>8 → 1</b><span>legacy systems unified into Disney's promotions planning product</span></li>
+        </ul>
+        <p class="also-line">Also owned two 20th Century Fox products as client point of contact.</p>
+        <blockquote class="quote">“Mayank's commitment to delivering results on time and within budget coupled with his passion for learning, truly distinguished him.”<cite>Sumit Nagpal, his manager at Deloitte</cite></blockquote>
+        <div class="award">Spot Award, Deloitte (2021)</div>
+      </article>
+      <article class="co">
+        <header>
+          <div class="logo" data-name="" data-mono="Ak"><img src="logos/akamai.png" alt=""></div>
+          <div><h3><a class="co-link" href="https://www.akamai.com" target="_blank" rel="noopener">Akamai Technologies <svg class="icon"><use href="#i-ext"/></svg></a></h3><span>Software Engineer II, Bengaluru. Mar 2022 to Apr 2023</span></div>
+        </header>
+        <p class="role-line">Built and improved Akamai's internal Service Cloud helpdesk: gathered requirements from helpdesk stakeholders, led 4 developers and automated incident handling.</p>
+        <ul class="wins">
+          <li><b>−80%</b><span>ticket creation time with automated incident routing</span></li>
+          <li><b>+13%</b><span>employee satisfaction for a 9,000-person helpdesk</span></li>
+        </ul>
+        <blockquote class="quote">“Mayank Jaggi is a true professional who combines technical proficiency with a human touch.”<cite>Sampada Bhat, senior colleague at Akamai</cite></blockquote>
+        <div class="award">One-Akamai Award (2023)</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SIDE PROJECT -->
+<section id="project" style="padding-top:20px">
+  <div class="wrap">
+    <div class="side">
+      <div>
+        <div class="k">Side project</div>
+        <h3>RFP proposal generator</h3>
+        <p>An AI agent that turns a request for proposal into an editable first draft. I designed it around one risk: proposals that promise things you can't deliver. So it asks before it guesses, marks anything unknown as [TO CONFIRM], and checks its own draft for unsupported claims.</p>
+        <a class="pill side-link" href="https://ai-powered-proposal-generator.vercel.app/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-ext"/></svg>Try it live</a>
+      </div>
+      <ol class="flow" aria-label="How it works">
+        <li>Upload the RFP <span>PDF, text or paste</span></li>
+        <li>Agent asks what it can't find <span>no guessing</span></li>
+        <li>Draft with gaps flagged <span>[TO CONFIRM]</span></li>
+        <li class="out">Compliance and claims check <span style="color:inherit">before you send</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- RECOMMENDATIONS (from LinkedIn) -->
+<section id="recommendations" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="head">
+      <h2>What people say</h2>
+      <p>From managers and teammates on LinkedIn.</p>
+    </div>
+    <div class="recs">
+      <figure class="rec">
+        <blockquote>Particularly noteworthy was his leadership in integration development for an insurance project, which not only led to a successful product launch but also helped fellow developers on the project.</blockquote>
+        <figcaption><i>SN</i><span><b>Sumit Nagpal</b>Managed Mayank directly at Deloitte</span></figcaption>
+      </figure>
+      <figure class="rec">
+        <blockquote>What sets Mayank apart, however, is not just his technical prowess but his outstanding interpersonal skills. He possesses an exceptional level of patience and is a truly attentive listener.</blockquote>
+        <figcaption><i>VM</i><span><b>Veereshkumar Medli</b>Same team at Akamai</span></figcaption>
+      </figure>
+      <figure class="rec">
+        <blockquote>Even during high-pressure situations on the Helpdesk Project, Mayank remained calm and focused, providing guidance and support to the team.</blockquote>
+        <figcaption><i>SB</i><span><b>Sampada Bhat</b>Senior colleague at Akamai</span></figcaption>
+      </figure>
+    </div>
+    <details class="all">
+      <summary>Show 3 more <svg class="icon chev"><use href="#i-chev"/></svg></summary>
+      <div class="recs">
+        <figure class="rec">
+          <blockquote>He has a hunger to learn and constantly looks for opportunities to grow. Mayank constantly demonstrates intelligence, creativity, and initiative.</blockquote>
+          <figcaption><i>GG</i><span><b>Gayathri G</b>Managed Mayank directly at Deloitte</span></figcaption>
+        </figure>
+        <figure class="rec">
+          <blockquote>Mayank gets things done! … His zeal to learn and ability to deliver quality work in time is what I most appreciate about him.</blockquote>
+          <figcaption><i>AP</i><span><b>Anup Prakash</b>Managed Mayank directly at Deloitte</span></figcaption>
+        </figure>
+        <figure class="rec">
+          <blockquote>I was particularly impressed by his ability to handle Salesforce integrations seamlessly.</blockquote>
+          <figcaption><i>RK</i><span><b>Rohit Kapoor</b>Managed Mayank directly at Deloitte</span></figcaption>
+        </figure>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- NOTES -->
+<section id="notes">
+  <div class="wrap">
+    <div class="head">
+      <h2>What I've learned building with AI</h2>
+      <p>Three things I keep coming back to.</p>
+    </div>
+    <div class="notes">
+      <article class="note">
+        <h3>AI or a plain rule?</h3>
+        <p>If the logic is predictable and needs an audit trail, a workflow rule is cheaper and safer. I reach for AI when the input is messy, like free text, documents or open questions. The best designs often combine them: AI drafts, the workflow approves.</p>
+      </article>
+      <article class="note">
+        <h3>Guardrails are product decisions.</h3>
+        <p>What an assistant can see, when it says "I don't know", and who checks its work before a customer does aren't engineering details. They decide whether people trust it. On Internal Assist they shipped in the MVP, not after it.</p>
+      </article>
+      <article class="note">
+        <h3>AI makes building cheap, not judgement.</h3>
+        <p>With AI copilots, a prototype takes days instead of weeks. What doesn't get cheaper is deciding what to build, reviewing what got built and getting people to use it. That's where a product manager earns their place now.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS I ADMIRE -->
+<section id="admire" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head">
+      <h2>Products I admire</h2>
+      <p>What they get right, and the one thing I'd change.</p>
+    </div>
+    <div class="admire">
+      <article class="take">
+        <div class="th">
+          <div class="logo" data-name="" data-mono="GP"><img src="logos/google-photos.png" alt=""></div>
+          <div><h3>Google Photos</h3><p class="why">AI that disappears into the job.</p></div>
+        </div>
+        <ul>
+          <li>Search "dog on the beach" and it works without tagging a single photo.</li>
+          <li>Memories turns a storage app into one you open for fun.</li>
+          <li>Free backup first, paid storage once the library was too valuable to leave.</li>
+        </ul>
+        <h4>What I'd change</h4>
+        <p>Make sharing trip photos with a group, and cleaning up the duplicates, a first-class flow.</p>
+      </article>
+      <article class="take">
+        <div class="th">
+          <div class="logo" data-name="" data-mono="B."><img src="logos/booking.png" alt=""></div>
+          <div><h3>Booking.com</h3><p class="why">Every pixel treated as a hypothesis.</p></div>
+        </div>
+        <ul>
+          <li>Experimentation at huge scale: teams test changes on real users and let data decide.</li>
+          <li>Free cancellation removes the fear of committing.</li>
+          <li>Genius tiers reward loyalty without points to manage.</li>
+        </ul>
+        <h4>What I'd change</h4>
+        <p>Urgency cues like "only 1 room left" have drawn regulator scrutiny. I'd test calmer signals and measure repeat bookings, not just conversion.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT ME + EDUCATION -->
+<section id="about" style="padding-top:20px">
+  <div class="wrap band">
+    <div>
+      <div class="head" style="margin-bottom:16px"><h2>Education</h2></div>
+      <ul class="edu">
+        <li><div class="logo" data-name="" data-mono="IIM"><img src="logos/iima.png" alt=""></div><span><b>MBA (PGPX, one-year), IIM Ahmedabad</b><span>2023 to 2024</span></span></li>
+        <li><div class="logo" data-name="" data-mono="V"><img src="logos/vit.png" alt=""></div><span><b>B.Tech, Computer Science, VIT Vellore</b><span>2014 to 2018</span></span></li>
+      </ul>
+      <div class="small">
+        <h4>Certifications</h4>
+        <ul><li>Agile Product Manager</li><li>Salesforce Certified Agentforce Specialist</li><li>Salesforce Certified Application Architect</li></ul>
+        <h4>Awards</h4>
+        <ul><li>Outstanding Award, Aekot (2025); Spot Awards, Aekot (2024) and Deloitte (2021); One-Akamai Award (2023)</li></ul>
+      </div>
+    </div>
+    <div>
+      <div class="head" style="margin-bottom:16px"><h2>Off the clock</h2></div>
+      <p class="lifeintro">Training and product work teach the same lesson: small, consistent reps beat big bursts, and you only improve what you measure.</p>
+      <ul class="life">
+        <li><span class="ic"><svg class="icon"><use href="#i-dumbbell"/></svg></span><span><b>Weight training</b><span>Progressive overload, tracked every session</span></span></li>
+        <li><span class="ic"><svg class="icon"><use href="#i-run"/></svg></span><span><b>Running</b><span>Early miles, clear head</span></span></li>
+        <li><span class="ic"><svg class="icon"><use href="#i-pulse"/></svg></span><span><b>Fitness</b><span>Consistency over intensity</span></span></li>
+        <li><span class="ic"><svg class="icon"><use href="#i-plane"/></svg></span><span><b>Travel</b><span>Always planning the next trip</span></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S NEXT -->
+<section id="next" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head">
+      <h2>What I want next</h2>
+      <p>The kind of role I'm looking for, and why.</p>
+    </div>
+    <ul class="next">
+      <li>
+        <span class="ic"><svg class="icon"><use href="#i-scale"/></svg></span>
+        <h3>Bigger scale</h3>
+        <p>Most of my products have served one client or one company at a time. I want to build for far more users, where scale changes every decision: data, experiments, reliability and rollout.</p>
+      </li>
+      <li>
+        <span class="ic"><svg class="icon"><use href="#i-people"/></svg></span>
+        <h3>Strong product people</h3>
+        <p>I've often been the only product voice in the room. I want to work alongside experienced PMs, designers and engineers, and learn how great product teams make their calls.</p>
+      </li>
+      <li>
+        <span class="ic"><svg class="icon"><use href="#i-spark"/></svg></span>
+        <h3>Hands-on AI</h3>
+        <p>I already build with Claude Code and Agentforce. I want to go deeper, shipping AI that makes people's work more efficient and their lives simpler.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<!-- CONTACT -->
+<div class="contact" id="contact">
+  <div class="wrap">
+    <h2>Hiring a technical product manager? Let's talk.</h2>
+    <div class="actions">
+      <a class="pill dark" href="mailto:mayank.jaggi20@gmail.com"><svg class="icon"><use href="#i-mail"/></svg>mayank.jaggi20@gmail.com</a>
+      <a class="pill" href="https://linkedin.com/in/jaggimayank" target="_blank" rel="noopener"><svg class="icon"><use href="#i-ext"/></svg>linkedin.com/in/jaggimayank</a>
+      <a class="pill" href="https://wa.me/919944363688?text=Hi%20Mayank%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener"><svg class="icon"><use href="#i-chat"/></svg>WhatsApp me</a>
+      <a class="pill" href="tel:+919944363688"><svg class="icon"><use href="#i-phone"/></svg>+91 99443 63688</a>
+    </div>
+    <footer><span>Mayank Jaggi</span><span>Bengaluru, India</span></footer>
+  </div>
+</div>
+
+<!-- CASE STUDY DIALOGS -->
+<dialog id="case-sim" aria-labelledby="t-sim">
+  <div class="dlg">
+    <button class="x" aria-label="Close case study"><svg class="icon"><use href="#i-x"/></svg></button>
+    <h2 id="t-sim">AI quoting training simulator</h2>
+    <p class="kind">0-to-1 product for a US insurer's virtual assistant (VA) team. My role: discovery, PRD, CEO pitch, prioritization after launch.</p>
+    <div class="stats">
+      <div><b>−80%</b>production errors</div>
+      <div><b>−50%</b>trainer queries</div>
+      <div><b>2 months</b>to ship</div>
+      <div><b>$20K</b>sale closed</div>
+    </div>
+    <dl class="pdo">
+      <dt>Problem</dt>
+      <dd>New VAs were learning insurance quoting on live client work. Trainers were flooded with repeat questions and errors reached production.</dd>
+      <dt>Insight</dt>
+      <dd>Interviews with trainers showed the gap wasn't missing content. There was no safe place to practise before going live.</dd>
+      <dt>Options</dt>
+      <dd><ul class="options">
+        <li>More SOPs and videos <span>docs don't give practice</span></li>
+        <li>Longer shadowing with trainers <span>doesn't scale at 20 new VAs a month</span></li>
+        <li>An off-the-shelf training tool <span>doesn't know this insurer's workflow</span></li>
+        <li class="chosen">An AI-built quoting simulator <span>realistic scenarios, cheap to generate</span></li>
+      </ul></dd>
+      <dt>What I did</dt>
+      <dd>Pitched it to the client CEO in terms of trainer hours, cost of errors and time to productivity, and won approval. After launch, usage events and a SQL dashboard decided what we built next.</dd>
+      <dt>Outcome</dt>
+      <dd>Trainer queries fell 50% and production errors 80% across 20 new VAs a month (client reported). The result closed a $20K sale.</dd>
+      <dt>Next time</dt>
+      <dd>The impact is a before/after cohort comparison, not a controlled test. I'd capture the baseline before launch and use a staggered rollout.</dd>
+    </dl>
+  </div>
+</dialog>
+
+<dialog id="case-ia" aria-labelledby="t-ia">
+  <div class="dlg">
+    <button class="x" aria-label="Close case study"><svg class="icon"><use href="#i-x"/></svg></button>
+    <h2 id="t-ia">Internal Assist</h2>
+    <p class="kind">GenAI assistant for support reps on Agentforce with RAG. My role: led the build, scope, guardrails and go-to-market.</p>
+    <div class="stats">
+      <div><b>1 month</b>to MVP</div>
+      <div><b>3</b>guardrail layers</div>
+      <div><b>AppExchange</b>in review</div>
+    </div>
+    <dl class="pdo">
+      <dt>Problem</dt>
+      <dd>Reps lost time searching Knowledge articles and closed cases, and went to senior colleagues when articles didn't have the answer.</dd>
+      <dt>Options</dt>
+      <dd><ul class="options">
+        <li>Better Knowledge search and tagging <span>reps still stitch answers together</span></li>
+        <li>Out-of-the-box Salesforce AI <span>less control over sources and citations</span></li>
+        <li>An external LLM app <span>data leaves the Salesforce trust boundary</span></li>
+        <li class="chosen">A custom RAG assistant on Agentforce <span>reuses existing record permissions</span></li>
+      </ul></dd>
+      <dt>Guardrails</dt>
+      <dd>Answers cite their sources so reps can verify them. Retrieval only returns records the rep can already see, PII is protected before it reaches the model, and a person reviews anything before it reaches a customer.</dd>
+      <dt>What I cut</dt>
+      <dd>Sentiment analysis and multi-language support, to ship the MVP in a month.</dd>
+      <dt>Status</dt>
+      <dd>MVP shipped and in AppExchange review. No adoption numbers yet; those come with the first customers.</dd>
+    </dl>
+  </div>
+</dialog>
+
+<dialog id="case-todo" aria-labelledby="t-todo">
+  <div class="dlg">
+    <button class="x" aria-label="Close case study"><svg class="icon"><use href="#i-x"/></svg></button>
+    <h2 id="t-todo">Todorocket</h2>
+    <p class="kind">In-house project tracker that replaced Jira at Aekot. My role: build-vs-buy decision, v1 scope, launch.</p>
+    <div class="stats">
+      <div><b>25+</b>projects on it</div>
+      <div><b>5</b>person team</div>
+      <div><b>2 months</b>to launch</div>
+    </div>
+    <dl class="pdo">
+      <dt>Problem</dt>
+      <dd>Jira's per-seat licence costs were growing with every hire.</dd>
+      <dt>Insight</dt>
+      <dd>Most teams used a small core of boards, tasks and assignees, not Jira's advanced features.</dd>
+      <dt>Options</dt>
+      <dd><ul class="options">
+        <li>Stay on Jira and negotiate or downgrade <span>cost still scales with headcount</span></li>
+        <li>Move to a cheaper off-the-shelf tool <span>another migration, same per-seat model</span></li>
+        <li class="chosen">Build a focused tool in-house <span>narrow scope, no licence fees</span></li>
+      </ul></dd>
+      <dt>What I cut</dt>
+      <dd>Charts, reporting and multi-board projects from v1, ranked on cost against impact.</dd>
+      <dt>Next time</dt>
+      <dd>Building internal tools is usually the wrong call. It worked here because the scope was narrow. At a larger company I'd buy commodity tools and build only where there's a real edge.</dd>
+    </dl>
+  </div>
+</dialog>
+
+<script>
+  // Logo fallback: show a name tile until a real logo file is added
+  document.querySelectorAll('.logo img').forEach(function(img){
+    function fallback(){
+      var box = img.parentElement, t = document.createElement('span');
+      t.className = 'tile';
+      t.innerHTML = '<i aria-hidden="true">' + box.dataset.mono + '</i>' + (box.dataset.name || '');
+      if (!box.dataset.name) t.setAttribute('aria-hidden','true');
+      img.replaceWith(t);
+    }
+    if (img.complete && img.naturalWidth === 0) fallback(); else img.addEventListener('error', fallback);
+  });
+  // Case study dialogs
+  document.querySelectorAll('[data-open]').forEach(function(btn){
+    btn.addEventListener('click', function(){ document.getElementById(btn.dataset.open).showModal(); });
+  });
+  document.querySelectorAll('dialog').forEach(function(d){
+    d.querySelector('.x').addEventListener('click', function(){ d.close(); });
+    d.addEventListener('click', function(e){ if (e.target === d) d.close(); });
+  });
+</script>
+</body>
+</html>
