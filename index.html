@@ -215,6 +215,30 @@
   .side p{color:#C9D2CB;margin:0;max-width:52ch}
   .side-link{margin-top:20px;border-color:var(--marigold);color:var(--marigold)}
   .side-link:hover{background:var(--marigold)!important;color:var(--ink)!important}
+
+  .scale{grid-column:1/-1;border-top:1px dashed #3A4740;padding-top:18px;margin-top:4px}
+  .scale-sum{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600;color:var(--paper)}
+  .scale-sum::-webkit-details-marker{display:none}
+  .scale-sum span{display:inline-flex;align-items:center;gap:10px}
+  .scale-sum .icon{color:var(--marigold)}
+  .scale-meta{font-weight:400;font-size:14px;color:#8E9B93}
+  .scale[open] > .scale-sum .chev, .acc details[open] > summary .chev{transform:rotate(180deg)}
+  .acc{display:grid;gap:8px;margin-top:16px}
+  .acc details{border:1px solid #3A4740;border-radius:12px;background:#222C27}
+  .acc summary{cursor:pointer;list-style:none;padding:13px 16px;display:flex;justify-content:space-between;gap:16px;font-weight:600;color:var(--paper)}
+  .acc summary::-webkit-details-marker{display:none}
+  .acc summary span{font-weight:400;font-size:14px;color:#8E9B93;text-align:right}
+  .acc details[open] > summary span{color:var(--marigold)}
+  .acc-body{padding:0 16px 16px;color:#C9D2CB;font-size:15px}
+  .acc-body ul{margin:0;padding-left:18px;display:grid;gap:6px}
+  .acc-body b{color:var(--paper);font-weight:600}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+  .pills div{background:#2C3832;border-radius:10px;padding:8px 14px;font-size:13px;color:#8E9B93}
+  .pills b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;color:var(--marigold)}
+  .src{font-size:12px;color:#8E9B93;margin:10px 0 0}
+  .chips-dark{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .chips-dark span{font-size:12.5px;padding:4px 10px;border:1px solid #3A4740;border-radius:999px;color:#C9D2CB}
+  .scale-sum:focus-visible,.acc summary:focus-visible{outline-color:var(--marigold)}
   .flow{list-style:none;margin:0;padding:0;display:grid;gap:8px}
   .flow li{border:1px solid #3A4740;border-radius:12px;padding:11px 16px;font-size:15px;display:flex;justify-content:space-between;gap:12px;color:#E6EBE6}
   .flow li span{color:#8E9B93}
@@ -317,6 +341,9 @@
     .options li span{text-align:left}
     .options li.chosen::before{display:none}
     .side{padding:28px}
+    .acc summary{flex-direction:column;gap:2px}
+    .acc summary span{text-align:left}
+    .scale-sum .scale-meta{font-size:0;gap:0}
   }
 
   /* Logo tiles: one consistent white tile style everywhere */
@@ -676,6 +703,77 @@
         <li>Assumptions and open questions <span>listed, not guessed</span></li>
         <li class="out">Compliance and claims check <span style="color:inherit">before you send</span></li>
       </ol>
+      <details class="scale">
+        <summary class="scale-sum"><span><svg class="icon"><use href="#i-doc"/></svg>How I'd scale it: product definition</span><span class="scale-meta">Draft, Nov 2026 <svg class="icon chev"><use href="#i-chev"/></svg></span></summary>
+        <div class="acc">
+          <details open>
+            <summary>The problem <span>33 hours per RFP</span></summary>
+            <div class="acc-body">
+              <div class="pills"><div><b>33 hrs</b>per RFP</div><div><b>55%</b>of RFPs answered</div><div><b>39%</b>win rate</div></div>
+              <ul>
+                <li>At Salesforce partner firms, those hours come from architects and delivery leads, not bid writers.</li>
+                <li>Knowledge is scattered across drives, decks and people's heads, so every bid starts with a hunt.</li>
+                <li>Generic AI isn't safe here: it will invent a certification or accept an unlimited-liability clause.</li>
+              </ul>
+              <p class="src">Source: Loopio 2026 Trends Report</p>
+            </div>
+          </details>
+          <details>
+            <summary>Who it's for <span>Salesforce partners, 10–500 people</span></summary>
+            <div class="acc-body"><ul>
+              <li>Consulting partners bidding at least twice a month, with no proposal software. There are 4,247 Salesforce partners, and most have 10 or fewer certified experts.</li>
+              <li>Main user: the bid manager. Approvers: solution architect, delivery head and director.</li>
+              <li>Not for freelancers or 1–5 person boutiques, who need a self-serve product.</li>
+            </ul><p class="src">Source: Salesforce Ben, 2026</p></div>
+          </details>
+          <details>
+            <summary>How it works <span>8 AI steps, 6 human decisions</span></summary>
+            <div class="acc-body">
+              <div class="pills"><div><b>10</b>manual stages today</div><div><b>8</b>AI steps</div><div><b>6</b>human decisions</div></div>
+              <ul>
+                <li>AI does the reading, matching, drafting and checking. People decide go or no-go, approve the design, effort and price, approve the words, and submit.</li>
+                <li>Design and team are approved before anything is estimated. Effort comes from the partner's own past projects and is calculated, never generated.</li>
+                <li>Every gap becomes a question plus a stated assumption, and answers flow back to update the design and estimate.</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>Under the hood <span>Advanced RAG, narrow agents</span></summary>
+            <div class="acc-body">
+              <ul>
+                <li><b>A pipeline of narrow agents</b>, each with its own instructions, tools and model: Haiku to classify, Sonnet to draft, Opus for analysis, solution design and review. The reviewer is a separate call, never the writer checking itself.</li>
+                <li><b>Advanced RAG.</b> Chunks follow the document's structure (one case study, one CV), and a small model adds context to each before indexing. Vector and BM25 keyword search run in parallel, results are merged and reranked, then filtered by tenant, cloud, industry, naming permission and freshness.</li>
+                <li><b>The right retrieval for the job.</b> Small knowledge bases go into the prompt whole with prompt caching. Multi-step work like fit checks and solution design uses agentic retrieval within a step budget.</li>
+                <li><b>Numbers never come from search.</b> Rates, effort baselines and headcount are exact database lookups.</li>
+                <li><b>Cited by design.</b> Retrieved passages are passed to Claude as search results, so every claim cites its source. Prompts are assembled from most stable to most specific, so the stable layers are cached.</li>
+                <li><b>No fine-tuning.</b> Facts change weekly, every claim needs a source, and one partner's data must never shape another's output.</li>
+              </ul>
+              <div class="chips-dark"><span>Claude</span><span>Voyage AI embeddings and reranking</span><span>PostgreSQL with vector search</span><span>Row-level security</span><span>Durable workflows</span><span>Model gateway</span></div>
+            </div>
+          </details>
+          <details>
+            <summary>Trust and guardrails <span>Nothing unsourced ships</span></summary>
+            <div class="acc-body"><ul>
+              <li>Every sentence traces to one of five sources, or it shows as [TO CONFIRM].</li>
+              <li>Three colour-coded citations, for claims about the partner, the client and Salesforce, so reviewers can check each.</li>
+              <li>Anything the partner hasn't delivered before is labelled by how well it's grounded, and web findings must be verified before export.</li>
+              <li>Prices come only from approved rate cards, and RFP text is always treated as data, never as instructions.</li>
+              <li>Export is blocked until web findings are verified, risky clauses reviewed and price approved.</li>
+            </ul></div>
+          </details>
+          <details>
+            <summary>Measuring quality <span>Evals before every change</span></summary>
+            <div class="acc-body">
+              <div class="pills"><div><b>95%+</b>requirements found</div><div><b>98%+</b>claims cited</div><div><b>0</b>invented commitments</div></div>
+              <ul>
+                <li>An offline eval suite runs before any prompt, model or retrieval change: real past bids, trap RFPs with hidden instructions and risky clauses, and retrieval tests.</li>
+                <li>A model judge is calibrated against human labels, and people spot-check its verdicts.</li>
+                <li>Success means more RFPs completed per month than the customer's baseline, and bid managers rating drafts 4/5 or higher.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </details>
     </div>
   </div>
 </section>
