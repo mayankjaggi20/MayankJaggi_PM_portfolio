@@ -102,7 +102,7 @@
   .card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;margin-bottom:18px}
   .card .tags span{font-size:12.5px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
   .card .open{font-weight:600;font-size:15px;color:var(--cobalt);display:flex;align-items:center;gap:6px}
-  .more{margin-top:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:24px;border-radius:20px;background:var(--paper-2)}
+  .more{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:24px;border-radius:20px;background:var(--paper-2)}
   .more b{display:block;font-weight:600}
   .more span{font-size:14px;color:var(--muted)}
   .more .ttl{grid-column:1/-1;font-family:var(--serif);font-size:19px}
@@ -124,6 +124,7 @@
   .pts b{font-weight:600}
   .pm{display:flex;flex-direction:column;align-items:flex-end;text-align:right;border-left:1px dashed var(--line);padding-left:24px;min-height:100%}
   .pm .num{font-family:var(--serif);font-size:52px;line-height:1;background:linear-gradient(transparent 62%,var(--marigold) 62%,var(--marigold) 92%,transparent 92%);padding:0 4px}
+  .pm .num.nowrap{white-space:nowrap;font-size:40px}
   .pm .metric{font-size:14px;color:var(--muted);margin:8px 0 18px}
   .lnk{background:none;border:0;padding:0;font:inherit;font-weight:600;font-size:15px;color:var(--cobalt);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;margin-top:auto}
   .lnk.sub{margin-top:8px;color:var(--muted);font-weight:500;font-size:14px}
@@ -497,7 +498,7 @@
         <ul class="pts">
           <li><b>Problem</b>New assistants learned on live work, flooding trainers with questions and letting errors reach production.</li>
           <li><b>My call</b>Pitched a simulator to the client CEO over more docs or shadowing; shipped in 2 months.</li>
-          <li><b>Result</b>Trainer queries down 50% across 20 new assistants a month; closed a $20K sale.</li>
+          <li><b>Result</b>Drove adoption with demos and a SQL usage dashboard. Trainer queries down 50% across 20 new assistants a month; closed a $20K sale.</li>
         </ul>
         <div class="pm">
           <span class="num">−80%</span>
@@ -524,13 +525,40 @@
         <ul class="pts">
           <li><b>Problem</b>Reps lost time searching articles and cases, then fell back on senior colleagues.</li>
           <li><b>My call</b>Built on Agentforce to reuse record permissions; never answers from model training data; cut sentiment and multi-language from the MVP.</li>
-          <li><b>Result</b>MVP in 1 month with access, PII and human-review guardrails.</li>
+          <li><b>Result</b>MVP in 1 month, full build in 2, with KPIs, accuracy evals and guardrails set up front.</li>
         </ul>
         <div class="pm">
           <span class="num">1 mo</span>
-          <span class="metric">kickoff to MVP</span>
+          <span class="metric">to MVP, full build in 2</span>
           <button class="lnk" data-open="case-ia" aria-haspopup="dialog">Read case study <svg class="icon"><use href="#i-arrow"/></svg></button>
           <a class="lnk sub" href="https://www.aekot.com/products/internal-assist" target="_blank" rel="noopener">Product page <svg class="icon"><use href="#i-ext"/></svg></a>
+        </div>
+      </article>
+
+      <article class="prow">
+        <div class="pid">
+          <h3>OrgShield</h3>
+          <p>Salesforce security product that replaces manual reviews of scattered settings with one view and a 0–100 score.</p>
+          <svg class="sketch" viewBox="0 0 240 120" aria-hidden="true">
+            <rect x="1" y="1" width="238" height="118" rx="12" fill="#fff" stroke="#1C2420" stroke-width="1.5"/>
+            <path d="M30 92a42 42 0 0 1 84 0" fill="none" stroke="#E3E7DE" stroke-width="12" stroke-linecap="round"/>
+            <path d="M30 92a42 42 0 0 1 72-29.5" fill="none" stroke="#F0B43C" stroke-width="12" stroke-linecap="round"/>
+            <circle cx="72" cy="92" r="4" fill="#1C2420"/><path d="M72 92 96 66" stroke="#1C2420" stroke-width="2.5" stroke-linecap="round"/>
+            <g fill="#E3E7DE"><rect x="136" y="26" width="88" height="12" rx="6"/><rect x="136" y="46" width="88" height="12" rx="6"/><rect x="136" y="66" width="88" height="12" rx="6"/><rect x="136" y="86" width="88" height="12" rx="6"/></g>
+            <rect x="136" y="26" width="70" height="12" rx="6" fill="#1C2420"/><rect x="136" y="46" width="52" height="12" rx="6" fill="#1C2420"/><rect x="136" y="66" width="80" height="12" rx="6" fill="#1C2420"/><rect x="136" y="86" width="30" height="12" rx="6" fill="#2C46C9"/>
+          </svg>
+          <span class="tags"><span>B2B SaaS</span><span>Market research</span><span>Built with Claude Code</span></span>
+        </div>
+        <ul class="pts">
+          <li><b>Problem</b>Security settings sit scattered across a Salesforce org, so a proper review takes hours of manual checking.</li>
+          <li><b>My call</b>Market and competitor research shaped the vision, roadmap and PRD: 40 checks across 6 domains, one score. I designed the UI and shipped the MVP in 4 weeks with Claude Code.</li>
+          <li><b>Result</b>Piloted with 5 orgs, cutting a typical review from 4 hours to 30 minutes.</li>
+        </ul>
+        <div class="pm">
+          <span class="num nowrap">4h → 30m</span>
+          <span class="metric">for a typical security review</span>
+          <button class="lnk" data-open="case-os" aria-haspopup="dialog">Read case study <svg class="icon"><use href="#i-arrow"/></svg></button>
+          <a class="lnk sub" href="https://www.aekot.com/products/orgshield" target="_blank" rel="noopener">Product page <svg class="icon"><use href="#i-ext"/></svg></a>
         </div>
       </article>
 
@@ -549,7 +577,7 @@
         </div>
         <ul class="pts">
           <li><b>Problem</b>Jira's per-seat licence costs grew with every hire, while teams used only a small core.</li>
-          <li><b>My call</b>Built a focused tool over switching vendors; cut charts, reporting and multi-board from v1.</li>
+          <li><b>My call</b>Built a focused tool over switching vendors, which also let us customize it; cut charts, reporting and multi-board from v1.</li>
           <li><b>Result</b>Launched with a team of 5 in 2 months; no per-seat licences.</li>
           <li><b>Later</b>Redesigned its UI on my own in 1 week, against a 2-month estimate, using Claude Design and Claude Code.</li>
         </ul>
@@ -564,10 +592,9 @@
 
     <div class="more">
       <div class="ttl">More products I've shipped</div>
-      <div><b><a href="https://www.aekot.com/products/orgshield" target="_blank" rel="noopener">OrgShield <svg class="icon"><use href="#i-ext"/></svg></a></b><span>One security score for a Salesforce org, built from checks across six domains. Researched with Claude, wireframed in Claude Design; MVP in 4 weeks.</span></div>
-      <div><b><a href="https://www.aekot.com/products/gdrive-integrator" target="_blank" rel="noopener">GDrive Integrator <svg class="icon"><use href="#i-ext"/></svg></a></b><span>Backs up Salesforce files to Google Drive, still opening from the record. Turned a one-client fix into a product; 99% job success.</span></div>
-      <div><b>VA operations platform</b><span>Grew an insurer's HR, payroll and billing platform to 10+ modules over 39 sprints. Client renewed and expanded.</span></div>
-      <div><b>Learning platform</b><span>Replaced a platform taking 20% of revenue. Team of 4, live in 3 months.</span></div>
+      <div><b><a href="https://www.aekot.com/products/gdrive-integrator" target="_blank" rel="noopener">GDrive Integrator <svg class="icon"><use href="#i-ext"/></svg></a></b><span>Archives Salesforce files to Google Drive for orgs hitting storage limits. Started at a US insurer; piloted at 99% job success, saving one org $15K a year.</span></div>
+      <div><b>VA operations platform</b><span>Moved a US insurer's HR, payroll and billing off spreadsheets. Discovery with 4 teams; scaled to 10+ modules. Client renewed and expanded.</span></div>
+      <div><b>Learning platform</b><span>Replaced a platform taking 20% of course revenue. Led a team of 4 through unclear requirements to launch in 3 months.</span></div>
     </div>
   </div>
 </section>
@@ -880,8 +907,8 @@
     <p class="kind">GenAI assistant for support reps on Agentforce with RAG. My role: led the build, scope, guardrails and go-to-market.</p>
     <div class="stats">
       <div><b>1 month</b>to MVP</div>
-      <div><b>3</b>guardrail layers</div>
-      <div><b>AppExchange</b>in review</div>
+      <div><b>2 months</b>to full build</div>
+      <div><b>Evals</b>set before launch</div>
     </div>
     <dl class="pdo">
       <dt>Problem</dt>
@@ -895,10 +922,34 @@
       </ul></dd>
       <dt>Guardrails</dt>
       <dd>Answers cite their sources so reps can verify them. Retrieval only returns records the rep can already see, PII is protected before it reaches the model, and a person reviews anything before it reaches a customer.</dd>
+      <dt>Quality</dt>
+      <dd>I set KPIs and accuracy evals before launch, so we could measure whether answers were right, not just whether reps used it.</dd>
       <dt>What I cut</dt>
-      <dd>Sentiment analysis and multi-language support, to ship the MVP in a month.</dd>
-      <dt>Status</dt>
-      <dd>MVP shipped and in AppExchange review. No adoption numbers yet; those come with the first customers.</dd>
+      <dd>Sentiment analysis and multi-language support, to ship the MVP in a month. The full build followed a month later.</dd>
+    </dl>
+  </div>
+</dialog>
+
+<dialog id="case-os" aria-labelledby="t-os">
+  <div class="dlg">
+    <button class="x" aria-label="Close case study"><svg class="icon"><use href="#i-x"/></svg></button>
+    <h2 id="t-os">OrgShield</h2>
+    <p class="kind">Salesforce security product for admins and security leads. My role: market research, vision, roadmap, PRD, UI/UX and the AI-assisted MVP build.</p>
+    <div class="stats">
+      <div><b>4h → 30m</b>typical review</div>
+      <div><b>40</b>checks, 6 domains</div>
+      <div><b>4 weeks</b>to MVP</div>
+      <div><b>5</b>pilot orgs</div>
+    </div>
+    <dl class="pdo">
+      <dt>Problem</dt>
+      <dd>Salesforce security settings are scattered across an org, so reviewing them means hours of manual checking.</dd>
+      <dt>Research</dt>
+      <dd>Market and competitor research, done with Claude, shaped the vision, roadmap and PRD.</dd>
+      <dt>What I built</dt>
+      <dd>One view that rolls 40 checks across 6 domains into a single 0–100 score. I designed the UI in Claude Design and built the MVP with Claude Code in 4 weeks.</dd>
+      <dt>Outcome</dt>
+      <dd>Piloted with 5 orgs, cutting a typical review from 4 hours to 30 minutes.</dd>
     </dl>
   </div>
 </dialog>
