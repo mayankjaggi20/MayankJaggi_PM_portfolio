@@ -102,10 +102,10 @@
   .card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;margin-bottom:18px}
   .card .tags span{font-size:12.5px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
   .card .open{font-weight:600;font-size:15px;color:var(--cobalt);display:flex;align-items:center;gap:6px}
-  .more{margin-top:20px;display:grid;grid-template-columns:repeat(2,1fr);gap:20px;padding:24px;border-radius:20px;background:var(--paper-2)}
+  .more{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:24px;border-radius:20px;background:var(--paper-2)}
   .more b{display:block;font-weight:600}
   .more span{font-size:14px;color:var(--muted)}
-  .more .wide{grid-column:1/-1}
+  .more>div{display:flex;flex-direction:column;align-items:flex-start}
   .more .lnk{font-size:14px;margin-top:10px;display:flex}
   .more .ttl{grid-column:1/-1;font-family:var(--serif);font-size:19px}
 
@@ -211,6 +211,17 @@
   .co-link .icon{width:17px;height:17px;color:var(--muted)}
   .also-line{font-size:14px;color:var(--muted);margin:-6px 0 18px}
   .quote{margin:auto 0 0;padding:18px 0 0;border-top:1px dashed var(--line);font-family:var(--serif);font-size:17px;line-height:1.5}
+  .rotator{margin:auto 0 0;padding:18px 0 0;border-top:1px dashed var(--line)}
+  .rotator .slides{display:grid}
+  .rotator blockquote{grid-area:1/1;margin:0;font-family:var(--serif);font-size:17px;line-height:1.5;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+  .rotator blockquote.on{opacity:1;visibility:visible}
+  .rotator cite{display:block;font-family:var(--sans);font-style:normal;font-size:14px;color:var(--muted);margin-top:8px}
+  .dots{display:flex;margin:6px 0 0}
+  .dots button{padding:8px 4px;border:0;background:none;cursor:pointer}
+  .dots button:first-child{padding-left:0}
+  .dots button::before{content:"";display:block;width:8px;height:8px;border-radius:4px;background:var(--line);transition:width .3s,background .3s}
+  .dots button[aria-current="true"]::before{width:22px;background:var(--ink)}
+  .dots button:focus-visible{outline:2px solid var(--cobalt);border-radius:6px}
   .quote cite{display:block;font-family:var(--sans);font-style:normal;font-size:14px;color:var(--muted);margin-top:8px}
   .award{margin-top:16px;align-self:flex-start;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--marigold)}
   /* Side project */
@@ -249,19 +260,6 @@
   .flow li span{color:#8E9B93}
   .flow li.out{border-color:var(--marigold);color:var(--marigold)}
 
-  /* Recommendations */
-  .recs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .rec{margin:0;padding:26px;border-radius:18px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
-  .rec blockquote{margin:0 0 20px;font-family:var(--serif);font-size:18px;line-height:1.5}
-  .rec blockquote::before{content:"“";display:block;font-size:48px;line-height:.6;color:var(--marigold);margin-bottom:10px}
-  .rec figcaption{margin-top:auto;font-size:14px;color:var(--muted);display:flex;gap:12px;align-items:center}
-  .rec figcaption i{font-style:normal;width:40px;height:40px;border-radius:50%;background:var(--paper-2);display:grid;place-items:center;font-weight:700;color:var(--ink);flex:none}
-  .rec figcaption b{display:block;color:var(--ink);font-weight:600}
-  details.all{margin-top:18px}
-  details.all summary{cursor:pointer;font-weight:600;color:var(--cobalt);list-style:none;display:inline-flex;gap:6px;align-items:center}
-  details.all summary::-webkit-details-marker{display:none}
-  details.all[open] summary .chev{transform:rotate(180deg)}
-  details.all .recs{margin-top:20px}
 
   /* Admire */
   .admire{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -282,6 +280,29 @@
   .life b{display:block;font-weight:600}
   .life b + span{display:block;font-size:14px;color:var(--muted)}
   .lifeintro{color:var(--muted);margin-bottom:20px}
+  .photos{list-style:none;margin:44px 0 0;padding:0;display:flex;justify-content:center;align-items:flex-start}
+  .photos li{width:200px;margin:0 -6px;padding:10px 10px 0;background:#fff;border:1px solid var(--line);box-shadow:0 12px 28px rgba(28,36,32,.16);transform:rotate(var(--r,0deg));transition:transform .25s ease;position:relative}
+  .photos li:nth-child(1){--r:-4deg}
+  .photos li:nth-child(2){--r:2.5deg;margin-top:22px;z-index:1}
+  .photos li:nth-child(3){--r:-1.5deg;margin-top:6px}
+  .photos li:hover{transform:rotate(0deg) translateY(-6px) scale(1.04);z-index:3}
+  .photos img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--paper-2)}
+  .photos span{display:block;font-family:var(--serif);font-size:15px;color:var(--ink);text-align:center;padding:10px 4px 14px}
+  .pilewrap{display:flex;align-items:center;justify-content:center}
+  @media (min-width:561px){
+    .photos.pile{margin:0;padding:10px 0 30px}
+    .photos.pile li{width:184px;margin:0 -10px}
+    .photos.pile li:nth-child(1){--r:-6deg;margin-top:14px}
+    .photos.pile li:nth-child(2){--r:3deg;margin-top:52px;z-index:1}
+    .photos.pile li:nth-child(3){--r:-2.5deg;margin-top:0}
+  }
+  .photos.film{background:var(--ink);border-radius:14px;padding:30px 20px;gap:14px;align-items:stretch;position:relative;max-width:720px;margin-left:auto;margin-right:auto}
+  .photos.film::before,.photos.film::after{content:"";position:absolute;left:14px;right:14px;height:8px;background:repeating-linear-gradient(90deg,var(--paper) 0 10px,transparent 10px 22px);opacity:.35}
+  .photos.film::before{top:11px}.photos.film::after{bottom:11px}
+  .photos.film li{flex:1;width:auto;margin:0;padding:0;background:none;border:0;box-shadow:none;transform:none}
+  .photos.film li:hover{transform:translateY(-4px)}
+  .photos.film img{border-radius:4px}
+  .photos.film span{color:var(--paper);opacity:.8;font-family:var(--sans);font-size:13px;padding:8px 0 0}
   .edu{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:14px}
   .edu li{display:flex;gap:16px;align-items:center}
   .edu .logo{height:48px;width:48px;flex:none}
@@ -325,7 +346,7 @@
     .pm{align-items:flex-start;text-align:left;border-left:0;border-top:1px dashed var(--line);padding:16px 0 0}
     .more{grid-template-columns:1fr 1fr}
     .side,.band,.admire,.past{grid-template-columns:1fr}
-    .recs,.next,.principles,.note{grid-template-columns:1fr}
+    .next,.principles,.note{grid-template-columns:1fr}
     .uses{grid-template-columns:1fr 1fr}
     .note{gap:10px}
     .principles{gap:28px}
@@ -336,6 +357,14 @@
     .wrap{padding:0 20px}
     section{padding:56px 0}
     .journey,.more,.life,.uses{grid-template-columns:1fr}
+    .photos{margin-top:32px}
+    .photos.pile{margin-top:0}
+    .photos li{width:33%;margin:0 -3px;padding:6px 6px 0}
+    .photos li:nth-child(2){margin-top:14px}
+    .photos span{font-size:12px;padding:6px 2px 8px}
+    .photos.film{padding:24px 10px;gap:8px}
+    .photos.film span{font-size:11px}
+    .photos.film li:nth-child(n){margin:0}
     .wins{gap:16px 14px}
     .wins b{font-size:24px}
     .wins.three{grid-template-columns:1fr 1fr}
@@ -389,6 +418,7 @@
   <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
   <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-food" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2.2 1.2-3.5 3.6-3.5 7v3H17"/></symbol>
   <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
@@ -408,7 +438,6 @@
       <li><a href="#products">Products</a></li>
       <li><a href="#project">Proposal generator</a></li>
       <li><a href="#before">Deloitte and Akamai</a></li>
-      <li><a href="#recommendations">Recommendations</a></li>
       <li><a href="#notes">AI</a></li>
       <li><a href="#next">What I want next</a></li>
     </ul>
@@ -472,7 +501,7 @@
 <section id="journey">
   <div class="wrap">
     <div class="head">
-      <h2>How I got here</h2>
+      <h2>Journey so far</h2>
       <p>Each step added a layer: technology, product, business, then leadership.</p>
     </div>
     <ol class="journey">
@@ -632,9 +661,9 @@
 
     <div class="more">
       <div class="ttl">More products I've shipped</div>
-      <div class="wide"><b>Todorocket</b><span>In-house project tracker that replaced Jira, removing per-seat costs. Launched with a team of 5 in 2 months by cutting charts, reporting and multi-board; now runs 25+ projects. Later redesigned its UI on my own in 1 week, against a 2-month estimate, with Claude Design and Claude Code.</span><button class="lnk" data-open="case-todo" aria-haspopup="dialog">Read case study <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+      <div><b>Todorocket</b><span>In-house tracker that replaced Jira and its per-seat costs. Launched in 2 months with a team of 5 by cutting charts and reporting; runs 25+ projects. Redesigned the UI solo in 1 week vs a 2-month estimate, with Claude Code.</span><button class="lnk" data-open="case-todo" aria-haspopup="dialog">Read case study <svg class="icon"><use href="#i-arrow"/></svg></button></div>
       <div><b>VA operations platform</b><span>Moved a US insurer's HR, payroll and billing off spreadsheets and email, giving leaders visibility. Discovery with 4 teams; scaled to 10+ modules; gated compliance-sensitive releases. Client renewed and expanded.</span></div>
-      <div><b>Learning platform</b><span>Replaced a third-party platform taking 20% of course revenue. Defined the MVP from instructor interviews (video, assessments, payments) and led a team of 4 to launch in 3 months, adding migration and assessment formats the old platform lacked. Won a 6-month follow-on contract.</span></div>
+      <div><b>Learning platform</b><span>Replaced a third-party platform taking 20% of course revenue. Scoped the MVP from instructor interviews and led a team of 4 to launch in 3 months, adding migration and new assessment formats. Won a 6-month follow-on contract.</span></div>
     </div>
   </div>
 </section>
@@ -746,24 +775,23 @@
         </div>
         <ul>
           <li>Search "dog on the beach" and it works without tagging a single photo.</li>
-          <li>Memories turns a storage app into one you open for fun.</li>
-          <li>Free backup first, paid storage once the library was too valuable to leave.</li>
+          <li>Auto backup means you know your photos are safe, and you can use them across devices.</li>
         </ul>
         <h4>What I'd change</h4>
-        <p>Make sharing trip photos with a group, and cleaning up the duplicates, a first-class flow.</p>
+        <p>Sharing an album from an iPhone to an Android phone still runs into issues. I'd make sharing across platforms as smooth as sharing on one.</p>
       </article>
       <article class="take">
         <div class="th">
           <div class="logo" data-name="" data-mono="B."><img src="logos/booking.png" alt=""></div>
-          <div><h3>Booking.com</h3><p class="why">Every pixel treated as a hypothesis.</p></div>
+          <div><h3>Booking.com</h3><p class="why">Makes choosing a stay easy.</p></div>
         </div>
         <ul>
-          <li>Experimentation at huge scale: teams test changes on real users and let data decide.</li>
-          <li>Free cancellation removes the fear of committing.</li>
-          <li>Genius tiers reward loyalty without points to manage.</li>
+          <li>Booking is simple, start to finish.</li>
+          <li>Plenty of filters to narrow down the options.</li>
+          <li>The map shows where a property is and what's around it: train stations, airports, metro stops and landmarks.</li>
         </ul>
         <h4>What I'd change</h4>
-        <p>Urgency cues like "only 1 room left" have drawn regulator scrutiny. I'd test calmer signals and measure repeat bookings, not just conversion.</p>
+        <p>Make the booking confirmation page simpler, so the key details are easier to find.</p>
       </article>
     </div>
   </div>
@@ -805,12 +833,19 @@
         </header>
         <p class="role-line">Built Salesforce products and integrations for global insurance and media clients, growing from developer to leading a 3-person team and acting as client point of contact.</p>
         <ul class="wins three">
-          <li><b>&lt;5 min</b><span>quote time for NYSIF, a top-10 US workers' comp carrier insuring 139K employers</span></li>
-          <li><b>8 → 1</b><span>legacy systems unified into Disney's promotions planning product</span></li>
+          <li><b>&lt;5 min</b><span>quotes at NYSIF, which insures 139K employers</span></li>
+          <li><b>8 → 1</b><span>legacy systems unified in Disney's promotions planner</span></li>
           <li><b>1K → 50K</b><span>influencers on EA's platform, a scale-up I co-designed</span></li>
         </ul>
-        <p class="also-line">For NYSIF, led a 3-person team building self-serve policy initiation across policyholder, prospect and employee apps. Also owned two 20th Century Fox products, HEP (bundling and selling titles) and LAMA (localization), as client point of contact.</p>
-        <blockquote class="quote">“Mayank's commitment to delivering results on time and within budget coupled with his passion for learning, truly distinguished him.”<cite>Sumit Nagpal, his manager at Deloitte</cite></blockquote>
+        <div class="rotator" data-interval="10000" role="region" aria-roledescription="carousel" aria-label="Recommendations from Deloitte managers">
+          <div class="slides">
+            <blockquote class="on">“Mayank's commitment to delivering results on time and within budget coupled with his passion for learning, truly distinguished him.”<cite>Sumit Nagpal, his manager at Deloitte</cite></blockquote>
+            <blockquote>“He has a hunger to learn and constantly looks for opportunities to grow. Mayank constantly demonstrates intelligence, creativity, and initiative.”<cite>Gayathri G, his manager at Deloitte</cite></blockquote>
+            <blockquote>“Mayank gets things done! … His zeal to learn and ability to deliver quality work in time is what I most appreciate about him.”<cite>Anup Prakash, his manager at Deloitte</cite></blockquote>
+            <blockquote>“I was particularly impressed by his ability to handle Salesforce integrations seamlessly.”<cite>Rohit Kapoor, his manager at Deloitte</cite></blockquote>
+          </div>
+          <div class="dots"></div>
+        </div>
         <div class="award">Spot Award, Deloitte (2021)</div>
       </article>
       <article class="co">
@@ -823,51 +858,16 @@
           <li><b>−80%</b><span>ticket creation time with automated incident creation, triage and routing via MuleSoft</span></li>
           <li><b>+13%</b><span>helped lift employee satisfaction in a year for a 9,000-person helpdesk</span></li>
         </ul>
-        <blockquote class="quote">“Mayank Jaggi is a true professional who combines technical proficiency with a human touch.”<cite>Sampada Bhat, senior colleague at Akamai</cite></blockquote>
+        <div class="rotator" data-interval="10000" role="region" aria-roledescription="carousel" aria-label="Recommendations from Akamai colleagues">
+          <div class="slides">
+            <blockquote class="on">“Mayank Jaggi is a true professional who combines technical proficiency with a human touch.”<cite>Sampada Bhat, senior colleague at Akamai</cite></blockquote>
+            <blockquote>“What sets Mayank apart, however, is not just his technical prowess but his outstanding interpersonal skills. He possesses an exceptional level of patience and is a truly attentive listener.”<cite>Veereshkumar Medli, his teammate at Akamai</cite></blockquote>
+          </div>
+          <div class="dots"></div>
+        </div>
         <div class="award">One-Akamai Award (2023)</div>
       </article>
     </div>
-  </div>
-</section>
-
-<!-- RECOMMENDATIONS (from LinkedIn) -->
-<section id="recommendations" style="background:var(--paper-2)">
-  <div class="wrap">
-    <div class="head">
-      <h2>What people say</h2>
-      <p>From managers and teammates on LinkedIn.</p>
-    </div>
-    <div class="recs">
-      <figure class="rec">
-        <blockquote>Particularly noteworthy was his leadership in integration development for an insurance project, which not only led to a successful product launch but also helped fellow developers on the project.</blockquote>
-        <figcaption><i>SN</i><span><b>Sumit Nagpal</b>Managed Mayank directly at Deloitte</span></figcaption>
-      </figure>
-      <figure class="rec">
-        <blockquote>What sets Mayank apart, however, is not just his technical prowess but his outstanding interpersonal skills. He possesses an exceptional level of patience and is a truly attentive listener.</blockquote>
-        <figcaption><i>VM</i><span><b>Veereshkumar Medli</b>Same team at Akamai</span></figcaption>
-      </figure>
-      <figure class="rec">
-        <blockquote>Even during high-pressure situations on the Helpdesk Project, Mayank remained calm and focused, providing guidance and support to the team.</blockquote>
-        <figcaption><i>SB</i><span><b>Sampada Bhat</b>Senior colleague at Akamai</span></figcaption>
-      </figure>
-    </div>
-    <details class="all">
-      <summary>Show 3 more <svg class="icon chev"><use href="#i-chev"/></svg></summary>
-      <div class="recs">
-        <figure class="rec">
-          <blockquote>He has a hunger to learn and constantly looks for opportunities to grow. Mayank constantly demonstrates intelligence, creativity, and initiative.</blockquote>
-          <figcaption><i>GG</i><span><b>Gayathri G</b>Managed Mayank directly at Deloitte</span></figcaption>
-        </figure>
-        <figure class="rec">
-          <blockquote>Mayank gets things done! … His zeal to learn and ability to deliver quality work in time is what I most appreciate about him.</blockquote>
-          <figcaption><i>AP</i><span><b>Anup Prakash</b>Managed Mayank directly at Deloitte</span></figcaption>
-        </figure>
-        <figure class="rec">
-          <blockquote>I was particularly impressed by his ability to handle Salesforce integrations seamlessly.</blockquote>
-          <figcaption><i>RK</i><span><b>Rohit Kapoor</b>Managed Mayank directly at Deloitte</span></figcaption>
-        </figure>
-      </div>
-    </details>
   </div>
 </section>
 
@@ -906,7 +906,7 @@
   </div>
 </section>
 
-<!-- ABOUT ME + EDUCATION -->
+<!-- EDUCATION -->
 <section id="about" style="padding-top:20px">
   <div class="wrap band">
     <div>
@@ -915,6 +915,9 @@
         <li><div class="logo tall" data-name="" data-mono="IIM"><img src="logos/iima.png" alt=""></div><span><b>MBA (PGPX, one-year), IIM Ahmedabad</b><span>2023 to 2024</span></span></li>
         <li><div class="logo wide" data-name="" data-mono="V"><img src="logos/vit.png" alt=""></div><span><b>B.Tech, Computer Science, VIT Vellore</b><span>2014 to 2018</span></span></li>
       </ul>
+    </div>
+    <div>
+      <div class="head" style="margin-bottom:16px"><h2>Certifications and awards</h2></div>
       <div class="small">
         <h4>Certifications</h4>
         <ul><li>Agile Product Manager</li><li>Salesforce Certified Agentforce Specialist</li><li>Salesforce Certified Application Architect</li></ul>
@@ -922,14 +925,27 @@
         <ul><li>Outstanding Award, Aekot (2025); Spot Awards, Aekot (2024) and Deloitte (2021); One-Akamai Award (2023)</li></ul>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- OFF THE CLOCK -->
+<section id="life" style="padding-top:20px">
+  <div class="wrap band">
     <div>
       <div class="head" style="margin-bottom:16px"><h2>Off the clock</h2></div>
-      <p class="lifeintro">Training and product work teach the same lesson: small, consistent reps beat big bursts, and you only improve what you measure.</p>
+      <p class="lifeintro">Lifting, running, food and travel. Training and product work teach the same lesson: small, consistent reps beat big bursts, and you only improve what you measure.</p>
       <ul class="life">
         <li><span class="ic"><svg class="icon"><use href="#i-dumbbell"/></svg></span><span><b>Weight training</b><span>Progressive overload, tracked every session</span></span></li>
-        <li><span class="ic"><svg class="icon"><use href="#i-run"/></svg></span><span><b>Running</b><span>Early miles, clear head</span></span></li>
-        <li><span class="ic"><svg class="icon"><use href="#i-pulse"/></svg></span><span><b>Fitness</b><span>Consistency over intensity</span></span></li>
-        <li><span class="ic"><svg class="icon"><use href="#i-plane"/></svg></span><span><b>Travel</b><span>Always planning the next trip</span></span></li>
+        <li><span class="ic"><svg class="icon"><use href="#i-run"/></svg></span><span><b>Running</b><span>Early miles, clear head. Currently running a 10K in 78 minutes.</span></span></li>
+        <li><span class="ic"><svg class="icon"><use href="#i-food"/></svg></span><span><b>Food</b><span>I like trying new food and experimenting with it, and sometimes I cook.</span></span></li>
+        <li><span class="ic"><svg class="icon"><use href="#i-plane"/></svg></span><span><b>Travel</b><span>Always planning the next trip. Fun fact: I bring back a shot glass from every new country I visit.</span></span></li>
+      </ul>
+    </div>
+    <div class="pilewrap">
+      <ul class="photos pile">
+        <li><img src="photos/travel.jpg" alt="Mayank by a lake with windmills in the background" loading="lazy" width="627" height="783"><span>On the road</span></li>
+        <li><img src="photos/food.jpg" alt="Mayank trying new food at a restaurant" loading="lazy" width="720" height="900"><span>Trying something new</span></li>
+        <li><img src="photos/beach.jpg" alt="Mayank on a beach with a dog" loading="lazy" width="720" height="900"><span>Beach day, plus a new friend</span></li>
       </ul>
     </div>
   </div>
@@ -1140,6 +1156,29 @@
       img.replaceWith(t);
     }
     if (img.complete && img.naturalWidth === 0) fallback(); else img.addEventListener('error', fallback);
+  });
+  // Recommendation carousel: rotates every data-interval ms, pauses on hover or focus, no autoplay with reduced motion
+  document.querySelectorAll('.rotator').forEach(function(box){
+    var slides = box.querySelectorAll('.slides blockquote'), dots = box.querySelector('.dots'), i = 0, timer = null;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    slides.forEach(function(sl, n){
+      var who = sl.querySelector('cite').textContent.split(',')[0];
+      var b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('aria-label', 'Show recommendation from ' + who);
+      b.addEventListener('click', function(){ show(n); restart(); });
+      dots.appendChild(b);
+    });
+    function show(n){
+      i = n;
+      slides.forEach(function(sl, k){ sl.classList.toggle('on', k === n); sl.setAttribute('aria-hidden', k === n ? 'false' : 'true'); });
+      dots.querySelectorAll('button').forEach(function(b, k){ b.setAttribute('aria-current', k === n ? 'true' : 'false'); });
+    }
+    function start(){ if (!still && !timer) timer = setInterval(function(){ show((i + 1) % slides.length); }, +box.dataset.interval || 10000); }
+    function stop(){ clearInterval(timer); timer = null; }
+    function restart(){ stop(); start(); }
+    box.addEventListener('mouseenter', stop); box.addEventListener('mouseleave', start);
+    box.addEventListener('focusin', stop); box.addEventListener('focusout', start);
+    show(0); start();
   });
   // Case study dialogs
   document.querySelectorAll('[data-open]').forEach(function(btn){
