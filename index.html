@@ -196,11 +196,11 @@
   /* Before Aekot */
   .past{display:grid;grid-template-columns:1fr 1fr;gap:20px}
   .co{background:var(--card);border:1.5px solid var(--ink);border-radius:22px;padding:30px;display:flex;flex-direction:column}
-  .co header{display:flex;gap:16px;align-items:center;margin-bottom:22px}
+  .co header{display:flex;gap:14px;align-items:center;margin-bottom:22px}
   .co .logo{height:52px;width:52px;flex:none}
   .co .logo .tile i{width:52px;height:52px;font-size:20px;border-radius:13px}
   .co .logo img{max-width:52px}
-  .co h3{font-size:26px}
+  .co h3{font-size:25px}
   .co header span{font-size:14px;color:var(--muted)}
   .wins{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px 22px}
   .wins b{display:block;font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1;margin-bottom:4px}
@@ -208,12 +208,14 @@
   .wins.three{grid-template-columns:repeat(3,1fr)}
   .co header{margin-bottom:14px}
   .role-line{font-size:15px;margin:0 0 22px}
-  .co-link{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+  .co-link{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
   .co-link:hover{color:var(--cobalt)}
   .co-link .icon{width:17px;height:17px;color:var(--muted)}
   .also-line{font-size:14px;color:var(--muted);margin:-6px 0 18px}
   .quote{margin:auto 0 0;padding:18px 0 0;border-top:1px dashed var(--line);font-family:var(--serif);font-size:17px;line-height:1.5}
-  .rotator{margin:auto 0 0;padding:18px 0 0;border-top:1px dashed var(--line)}
+  .rotator{margin:0;padding:18px 0 0;border-top:1px dashed var(--line)}
+  .co .award{margin-top:auto}
+  .co .dots{margin-bottom:16px}
   .rotator .slides{display:grid}
   .rotator blockquote{grid-area:1/1;margin:0;font-family:var(--serif);font-size:17px;line-height:1.5;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
   .rotator blockquote.on{opacity:1;visibility:visible}
@@ -402,7 +404,7 @@
   .journey .logo.tall{padding:4px 16px}
   .edu .logo{width:132px}
   .edu .logo.tall{padding:5px 14px}
-  .co .logo{width:112px;padding:12px 14px}
+  .co .logo{width:148px;height:77px;padding:15px 19px}
 </style>
 </head>
 <body>
@@ -822,7 +824,7 @@
       <article class="co">
         <header>
           <div class="logo" data-name="" data-mono="D"><img src="logos/deloitte.svg" alt=""></div>
-          <div><h3><a class="co-link" href="https://www.deloitte.com" target="_blank" rel="noopener">Deloitte <svg class="icon"><use href="#i-ext"/></svg></a></h3><span>Analyst to Consultant, Bengaluru. Aug 2018 to Mar 2022</span></div>
+          <div><h3><a class="co-link" href="https://www.deloitte.com" target="_blank" rel="noopener">Deloitte <svg class="icon"><use href="#i-ext"/></svg></a></h3><span>Analyst to Consultant<br>Aug 2018 to Mar 2022</span></div>
         </header>
         <p class="role-line">Built Salesforce products and integrations for global insurance and media clients, growing from developer to leading a 3-person team and acting as client point of contact.</p>
         <ul class="wins three">
@@ -844,7 +846,7 @@
       <article class="co">
         <header>
           <div class="logo" data-name="" data-mono="Ak"><img src="logos/akamai.png" alt=""></div>
-          <div><h3><a class="co-link" href="https://www.akamai.com" target="_blank" rel="noopener">Akamai Technologies <svg class="icon"><use href="#i-ext"/></svg></a></h3><span>Software Engineer II, Bengaluru. Mar 2022 to Apr 2023</span></div>
+          <div><h3><a class="co-link" href="https://www.akamai.com" target="_blank" rel="noopener">Akamai Technologies <svg class="icon"><use href="#i-ext"/></svg></a></h3><span>Software Engineer II<br>Mar 2022 to Apr 2023</span></div>
         </header>
         <p class="role-line">Built and improved Akamai's internal Service Cloud helpdesk: gathered requirements from helpdesk stakeholders, led 4 developers and automated incident handling.</p>
         <ul class="wins">
