@@ -102,9 +102,11 @@
   .card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;margin-bottom:18px}
   .card .tags span{font-size:12.5px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
   .card .open{font-weight:600;font-size:15px;color:var(--cobalt);display:flex;align-items:center;gap:6px}
-  .more{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:24px;border-radius:20px;background:var(--paper-2)}
+  .more{margin-top:20px;display:grid;grid-template-columns:repeat(2,1fr);gap:20px;padding:24px;border-radius:20px;background:var(--paper-2)}
   .more b{display:block;font-weight:600}
   .more span{font-size:14px;color:var(--muted)}
+  .more .wide{grid-column:1/-1}
+  .more .lnk{font-size:14px;margin-top:10px;display:flex}
   .more .ttl{grid-column:1/-1;font-family:var(--serif);font-size:19px}
 
 
@@ -126,6 +128,8 @@
   .pm .num{font-family:var(--serif);font-size:52px;line-height:1;background:linear-gradient(transparent 62%,var(--marigold) 62%,var(--marigold) 92%,transparent 92%);padding:0 4px}
   .pm .num.nowrap{white-space:nowrap;font-size:40px}
   .pm .metric{font-size:14px;color:var(--muted);margin:8px 0 18px}
+  .pm .metric2{font-size:14px;color:var(--muted);margin:-8px 0 18px;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+  .pm .metric2 b{font-family:var(--serif);font-weight:400;font-size:18px;color:var(--ink)}
   .lnk{background:none;border:0;padding:0;font:inherit;font-weight:600;font-size:15px;color:var(--cobalt);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;margin-top:auto}
   .lnk.sub{margin-top:8px;color:var(--muted);font-weight:500;font-size:14px}
   .lnk .icon{width:17px;height:17px}
@@ -199,6 +203,7 @@
   .wins{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px 22px}
   .wins b{display:block;font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1;margin-bottom:4px}
   .wins span{font-size:14px;color:var(--muted);display:block}
+  .wins.three{grid-template-columns:repeat(3,1fr)}
   .co header{margin-bottom:14px}
   .role-line{font-size:15px;margin:0 0 22px}
   .co-link{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
@@ -333,6 +338,8 @@
     .journey,.more,.life,.uses{grid-template-columns:1fr}
     .wins{gap:16px 14px}
     .wins b{font-size:24px}
+    .wins.three{grid-template-columns:1fr 1fr}
+    .wins.three li:last-child{grid-column:1/-1}
     .dlg{padding:28px 22px}
     .pdo{grid-template-columns:1fr;gap:2px}
     .pts li{grid-template-columns:1fr;gap:0}
@@ -495,7 +502,7 @@
         <div class="when">2024 to now</div>
         <h3>Aekot</h3>
         <div class="gain">Leading product and learning AI</div>
-        <p>Senior Manager, Product. Shaping the move from consulting to our own products, leading teams of 4 to 5, most of it with GenAI inside.</p>
+        <p>Manager to Senior Manager, Product. Driving the move from client services to Aekot's own AppExchange product line, leading teams of 4 to 5, most of it with GenAI inside.</p>
       </li>
     </ol>
   </div>
@@ -509,7 +516,6 @@
       <p>The problem, my call and the result for each. Open the full case study for the options I weighed and what I cut.</p>
     </div>
     <div class="rows">
-
       <article class="prow">
         <div class="pid">
           <h3>AI quoting training simulator</h3>
@@ -525,41 +531,14 @@
         </div>
         <ul class="pts">
           <li><b>Problem</b>New assistants learned on live work, flooding trainers with questions and letting errors reach production.</li>
-          <li><b>My call</b>Pitched a simulator to the client CEO over more docs or shadowing; shipped in 2 months.</li>
-          <li><b>Result</b>Drove adoption with demos and a SQL usage dashboard. Trainer queries down 50% across 20 new assistants a month; closed a $20K sale.</li>
+          <li><b>My call</b>Pitched a simulator to a prospect's CEO over more docs or shadowing; shipped in 2 months.</li>
+          <li><b>Result</b>Halved ramp time and cut trainer queries 50% across 20 new assistants a month. Drove go-to-market with demos and a SQL usage dashboard; closed a $20K sale.</li>
         </ul>
         <div class="pm">
           <span class="num">−80%</span>
           <span class="metric">production errors, client reported</span>
+          <span class="metric2"><span><b>½</b> ramp time</span><span><b>$20K</b> sale closed</span></span>
           <button class="lnk" data-open="case-sim" aria-haspopup="dialog">Read case study <svg class="icon"><use href="#i-arrow"/></svg></button>
-        </div>
-      </article>
-
-      <article class="prow">
-        <div class="pid">
-          <h3>Internal Assist</h3>
-          <p>Agentforce agent that gives support reps proven fixes from past cases, with the source and a confidence score.</p>
-          <svg class="sketch" viewBox="0 0 240 120" aria-hidden="true">
-            <rect x="1" y="1" width="238" height="118" rx="12" fill="#fff" stroke="#1C2420" stroke-width="1.5"/>
-            <rect x="120" y="14" width="104" height="22" rx="11" fill="#E3E7DE"/>
-            <rect x="16" y="46" width="160" height="56" rx="12" fill="#F7F8F4" stroke="#1C2420" stroke-width="1.2"/>
-            <rect x="28" y="58" width="120" height="7" rx="3.5" fill="#56625B"/><rect x="28" y="71" width="96" height="7" rx="3.5" fill="#56625B"/>
-            <rect x="28" y="85" width="56" height="12" rx="6" fill="#F0B43C"/>
-            <text x="34" y="94" font-family="Public Sans, sans-serif" font-size="8" font-weight="600" fill="#1C2420">Source</text>
-            <circle cx="200" cy="74" r="18" fill="none" stroke="#2C46C9" stroke-width="3" stroke-dasharray="85 113" transform="rotate(-90 200 74)"/>
-          </svg>
-          <span class="tags"><span>GenAI</span><span>RAG</span><span>Responsible AI</span></span>
-        </div>
-        <ul class="pts">
-          <li><b>Problem</b>Reps lost time searching articles and cases, then fell back on senior colleagues.</li>
-          <li><b>My call</b>Built on Agentforce to reuse record permissions; never answers from model training data; cut sentiment and multi-language from the MVP.</li>
-          <li><b>Result</b>MVP in 1 month, full build in 2, with KPIs, accuracy evals and guardrails set up front.</li>
-        </ul>
-        <div class="pm">
-          <span class="num">1 mo</span>
-          <span class="metric">to MVP, full build in 2</span>
-          <button class="lnk" data-open="case-ia" aria-haspopup="dialog">Read case study <svg class="icon"><use href="#i-arrow"/></svg></button>
-          <a class="lnk sub" href="https://www.aekot.com/products/internal-assist" target="_blank" rel="noopener">Product page <svg class="icon"><use href="#i-ext"/></svg></a>
         </div>
       </article>
 
@@ -584,7 +563,8 @@
         </ul>
         <div class="pm">
           <span class="num nowrap">4h → 30m</span>
-          <span class="metric">for a typical security review</span>
+          <span class="metric">8× faster for a typical security review</span>
+          <span class="metric2"><span><b>5</b> pilot orgs</span><span><b>4 wks</b> to MVP</span></span>
           <button class="lnk" data-open="case-os" aria-haspopup="dialog">Read case study <svg class="icon"><use href="#i-arrow"/></svg></button>
           <a class="lnk sub" href="https://www.aekot.com/products/orgshield" target="_blank" rel="noopener">Product page <svg class="icon"><use href="#i-ext"/></svg></a>
         </div>
@@ -592,27 +572,59 @@
 
       <article class="prow">
         <div class="pid">
-          <h3>Todorocket</h3>
-          <p>In-house project tracker that replaced Jira across the company.</p>
+          <h3>GDrive Integrator</h3>
+          <p>B2B SaaS app that archives Salesforce files to Google Drive for orgs hitting storage limits, while keeping them openable from the record.</p>
           <svg class="sketch" viewBox="0 0 240 120" aria-hidden="true">
             <rect x="1" y="1" width="238" height="118" rx="12" fill="#fff" stroke="#1C2420" stroke-width="1.5"/>
-            <g font-family="Public Sans, sans-serif" font-size="9" font-weight="600" fill="#56625B"><text x="16" y="22">To do</text><text x="92" y="22">Doing</text><text x="168" y="22">Done</text></g>
-            <rect x="16" y="30" width="60" height="22" rx="6" fill="#E3E7DE"/><rect x="16" y="58" width="60" height="22" rx="6" fill="#E3E7DE"/><rect x="16" y="86" width="60" height="22" rx="6" fill="#E3E7DE"/>
-            <rect x="92" y="30" width="60" height="22" rx="6" fill="#F0B43C" stroke="#1C2420" stroke-width="1.2"/><rect x="92" y="58" width="60" height="22" rx="6" fill="#E3E7DE"/>
-            <rect x="168" y="30" width="56" height="22" rx="6" fill="#1C2420"/><rect x="168" y="58" width="56" height="22" rx="6" fill="#1C2420"/><rect x="168" y="86" width="56" height="22" rx="6" fill="#1C2420"/>
+            <rect x="16" y="18" width="92" height="84" rx="10" fill="#F7F8F4" stroke="#1C2420" stroke-width="1.2"/>
+            <text x="26" y="36" font-family="Public Sans, sans-serif" font-size="9" font-weight="600" fill="#56625B">Record</text>
+            <rect x="26" y="46" width="72" height="12" rx="4" fill="#E3E7DE"/><rect x="26" y="64" width="72" height="12" rx="4" fill="#E3E7DE"/><rect x="26" y="82" width="48" height="12" rx="4" fill="#E3E7DE"/>
+            <path d="M118 60h30" stroke="#2C46C9" stroke-width="2.5" stroke-linecap="round"/><path d="M142 53l8 7-8 7" fill="none" stroke="#2C46C9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M160 40h22l7 8h29a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6h-58a6 6 0 0 1-6-6V46a6 6 0 0 1 6-6z" fill="#F0B43C" stroke="#1C2420" stroke-width="1.5"/>
+            <rect x="172" y="62" width="40" height="7" rx="3.5" fill="#1C2420" opacity=".75"/><rect x="172" y="75" width="28" height="7" rx="3.5" fill="#1C2420" opacity=".75"/>
           </svg>
-          <span class="tags"><span>Build vs buy</span><span>Internal tool</span><span>AI prototyping</span></span>
+          <span class="tags"><span>B2B SaaS</span><span>Customer discovery</span><span>Integration</span></span>
         </div>
         <ul class="pts">
-          <li><b>Problem</b>Jira's per-seat licence costs grew with every hire, while teams used only a small core.</li>
-          <li><b>My call</b>Built a focused tool over switching vendors, which also let us customize it; cut charts, reporting and multi-board from v1.</li>
-          <li><b>Result</b>Launched with a team of 5 in 2 months; no per-seat licences.</li>
-          <li><b>Later</b>Redesigned its UI on my own in 1 week, against a 2-month estimate, using Claude Design and Claude Code.</li>
+          <li><b>Problem</b>Files pile up on Salesforce records until orgs hit their storage limit, and manual exports break the link back to the record.</li>
+          <li><b>My call</b>Discovery showed quote images filling Salesforce storage, which costs far more than the Google Drive the insurer already had. Built an archiver over buying storage every year or a pricier archiving app.</li>
+          <li><b>Result</b>Piloted at 99% job success and turned the insurer into a paying customer, saving them $15K a year.</li>
         </ul>
         <div class="pm">
-          <span class="num">25+</span>
-          <span class="metric">projects running on it</span>
-          <button class="lnk" data-open="case-todo" aria-haspopup="dialog">Read case study <svg class="icon"><use href="#i-arrow"/></svg></button>
+          <span class="num">$15K</span>
+          <span class="metric">a year saved for a paying US insurer</span>
+          <span class="metric2"><span><b>99%</b> job success in pilot</span></span>
+          <button class="lnk" data-open="case-gd" aria-haspopup="dialog">Read case study <svg class="icon"><use href="#i-arrow"/></svg></button>
+          <a class="lnk sub" href="https://www.aekot.com/products/gdrive-integrator" target="_blank" rel="noopener">Product page <svg class="icon"><use href="#i-ext"/></svg></a>
+        </div>
+      </article>
+
+      <article class="prow">
+        <div class="pid">
+          <h3>Internal Assist</h3>
+          <p>Agentforce agent that gives support reps proven fixes from past cases, with the source and a confidence score.</p>
+          <svg class="sketch" viewBox="0 0 240 120" aria-hidden="true">
+            <rect x="1" y="1" width="238" height="118" rx="12" fill="#fff" stroke="#1C2420" stroke-width="1.5"/>
+            <rect x="120" y="14" width="104" height="22" rx="11" fill="#E3E7DE"/>
+            <rect x="16" y="46" width="160" height="56" rx="12" fill="#F7F8F4" stroke="#1C2420" stroke-width="1.2"/>
+            <rect x="28" y="58" width="120" height="7" rx="3.5" fill="#56625B"/><rect x="28" y="71" width="96" height="7" rx="3.5" fill="#56625B"/>
+            <rect x="28" y="85" width="56" height="12" rx="6" fill="#F0B43C"/>
+            <text x="34" y="94" font-family="Public Sans, sans-serif" font-size="8" font-weight="600" fill="#1C2420">Source</text>
+            <circle cx="200" cy="74" r="18" fill="none" stroke="#2C46C9" stroke-width="3" stroke-dasharray="85 113" transform="rotate(-90 200 74)"/>
+          </svg>
+          <span class="tags"><span>AI agent</span><span>RAG</span><span>Responsible AI</span></span>
+        </div>
+        <ul class="pts">
+          <li><b>Problem</b>Reps lost time searching articles and cases, then fell back on senior colleagues.</li>
+          <li><b>My call</b>Built on Agentforce to reuse record permissions; never answers from model training data; cut sentiment and multi-language from the MVP.</li>
+          <li><b>Result</b>Designed the chat UX and set KPIs, accuracy evals and guardrails up front. MVP in 6 weeks, full build in 2 months.</li>
+        </ul>
+        <div class="pm">
+          <span class="num">6 wks</span>
+          <span class="metric">to MVP, full build in 2 months</span>
+          <span class="metric2">Evals and guardrails in the MVP</span>
+          <button class="lnk" data-open="case-ia" aria-haspopup="dialog">Read case study <svg class="icon"><use href="#i-arrow"/></svg></button>
+          <a class="lnk sub" href="https://www.aekot.com/products/internal-assist" target="_blank" rel="noopener">Product page <svg class="icon"><use href="#i-ext"/></svg></a>
         </div>
       </article>
 
@@ -620,9 +632,9 @@
 
     <div class="more">
       <div class="ttl">More products I've shipped</div>
-      <div><b><a href="https://www.aekot.com/products/gdrive-integrator" target="_blank" rel="noopener">GDrive Integrator <svg class="icon"><use href="#i-ext"/></svg></a></b><span>Archives Salesforce files to Google Drive for orgs hitting storage limits. Started at a US insurer; piloted at 99% job success, saving one org $15K a year.</span></div>
-      <div><b>VA operations platform</b><span>Moved a US insurer's HR, payroll and billing off spreadsheets. Discovery with 4 teams; scaled to 10+ modules. Client renewed and expanded.</span></div>
-      <div><b>Learning platform</b><span>Replaced a platform taking 20% of course revenue. Led a team of 4 through unclear requirements to launch in 3 months.</span></div>
+      <div class="wide"><b>Todorocket</b><span>In-house project tracker that replaced Jira, removing per-seat costs. Launched with a team of 5 in 2 months by cutting charts, reporting and multi-board; now runs 25+ projects. Later redesigned its UI on my own in 1 week, against a 2-month estimate, with Claude Design and Claude Code.</span><button class="lnk" data-open="case-todo" aria-haspopup="dialog">Read case study <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+      <div><b>VA operations platform</b><span>Moved a US insurer's HR, payroll and billing off spreadsheets and email, giving leaders visibility. Discovery with 4 teams; scaled to 10+ modules; gated compliance-sensitive releases. Client renewed and expanded.</span></div>
+      <div><b>Learning platform</b><span>Replaced a third-party platform taking 20% of course revenue. Defined the MVP from instructor interviews (video, assessments, payments) and led a team of 4 to launch in 3 months, adding migration and assessment formats the old platform lacked. Won a 6-month follow-on contract.</span></div>
     </div>
   </div>
 </section>
@@ -792,11 +804,12 @@
           <div><h3><a class="co-link" href="https://www.deloitte.com" target="_blank" rel="noopener">Deloitte <svg class="icon"><use href="#i-ext"/></svg></a></h3><span>Analyst to Consultant, Bengaluru. Aug 2018 to Mar 2022</span></div>
         </header>
         <p class="role-line">Built Salesforce products and integrations for global insurance and media clients, growing from developer to leading a 3-person team and acting as client point of contact.</p>
-        <ul class="wins">
-          <li><b>&lt;5 min</b><span>quote requests for NYSIF, a top-10 US workers' comp carrier</span></li>
+        <ul class="wins three">
+          <li><b>&lt;5 min</b><span>quote time for NYSIF, a top-10 US workers' comp carrier insuring 139K employers</span></li>
           <li><b>8 → 1</b><span>legacy systems unified into Disney's promotions planning product</span></li>
+          <li><b>1K → 50K</b><span>influencers on EA's platform, a scale-up I co-designed</span></li>
         </ul>
-        <p class="also-line">Also owned two 20th Century Fox products as client point of contact.</p>
+        <p class="also-line">For NYSIF, led a 3-person team building self-serve policy initiation across policyholder, prospect and employee apps. Also owned two 20th Century Fox products, HEP (bundling and selling titles) and LAMA (localization), as client point of contact.</p>
         <blockquote class="quote">“Mayank's commitment to delivering results on time and within budget coupled with his passion for learning, truly distinguished him.”<cite>Sumit Nagpal, his manager at Deloitte</cite></blockquote>
         <div class="award">Spot Award, Deloitte (2021)</div>
       </article>
@@ -807,8 +820,8 @@
         </header>
         <p class="role-line">Built and improved Akamai's internal Service Cloud helpdesk: gathered requirements from helpdesk stakeholders, led 4 developers and automated incident handling.</p>
         <ul class="wins">
-          <li><b>−80%</b><span>ticket creation time with automated incident routing</span></li>
-          <li><b>+13%</b><span>employee satisfaction for a 9,000-person helpdesk</span></li>
+          <li><b>−80%</b><span>ticket creation time with automated incident creation, triage and routing via MuleSoft</span></li>
+          <li><b>+13%</b><span>helped lift employee satisfaction in a year for a 9,000-person helpdesk</span></li>
         </ul>
         <blockquote class="quote">“Mayank Jaggi is a true professional who combines technical proficiency with a human touch.”<cite>Sampada Bhat, senior colleague at Akamai</cite></blockquote>
         <div class="award">One-Akamai Award (2023)</div>
@@ -970,8 +983,9 @@
   <div class="dlg">
     <button class="x" aria-label="Close case study"><svg class="icon"><use href="#i-x"/></svg></button>
     <h2 id="t-sim">AI quoting training simulator</h2>
-    <p class="kind">0-to-1 product for a US insurer's virtual assistant (VA) team. My role: discovery, PRD, CEO pitch, prioritization after launch.</p>
+    <p class="kind">0-to-1 product for a US insurer's virtual assistant (VA) team. My role: discovery, PRD, CEO pitch, go-to-market, prioritization after launch.</p>
     <div class="stats">
+      <div><b>½</b>ramp time</div>
       <div><b>−80%</b>production errors</div>
       <div><b>−50%</b>trainer queries</div>
       <div><b>2 months</b>to ship</div>
@@ -990,11 +1004,40 @@
         <li class="chosen">An AI-built quoting simulator <span>realistic scenarios, cheap to generate</span></li>
       </ul></dd>
       <dt>What I did</dt>
-      <dd>Pitched it to the client CEO in terms of trainer hours, cost of errors and time to productivity, and won approval. After launch, usage events and a SQL dashboard decided what we built next.</dd>
+      <dd>Pitched it to the prospect's CEO in terms of trainer hours, cost of errors and time to productivity, and won the build. Drove go-to-market with demos; after launch, usage events and a SQL dashboard decided what we built next.</dd>
       <dt>Outcome</dt>
-      <dd>Trainer queries fell 50% and production errors 80% across 20 new VAs a month (client reported). The result closed a $20K sale.</dd>
+      <dd>Ramp time halved, trainer queries fell 50% and production errors 80% across 20 new VAs a month (client reported). The result closed a $20K sale.</dd>
       <dt>Next time</dt>
       <dd>The impact is a before/after cohort comparison, not a controlled test. I'd capture the baseline before launch and use a staggered rollout.</dd>
+    </dl>
+  </div>
+</dialog>
+
+<dialog id="case-gd" aria-labelledby="t-gd">
+  <div class="dlg">
+    <button class="x" aria-label="Close case study"><svg class="icon"><use href="#i-x"/></svg></button>
+    <h2 id="t-gd">GDrive Integrator</h2>
+    <p class="kind">B2B SaaS app for Salesforce admins running out of file storage. My role: discovery, PRD, scope, pilot and launch.</p>
+    <div class="stats">
+      <div><b>$15K</b>a year saved</div>
+      <div><b>99%</b>job success in pilot</div>
+      <div><b>Paying</b>customer from discovery</div>
+    </div>
+    <dl class="pdo">
+      <dt>Problem</dt>
+      <dd>Attachments pile up on Cases, Opportunities and custom objects until an org runs out of file storage and faces paying for more. Manual exports break links and lose folder structure, and users resist anything that takes them away from the record.</dd>
+      <dt>Discovery</dt>
+      <dd>Ran discovery with a US insurer. They stored a lot of files in Salesforce, such as images used to generate quotes, and the build-up was pushing them to buy more Salesforce storage. That costs far more than the Google Drive storage they already had.</dd>
+      <dt>Options</dt>
+      <dd><ul class="options">
+        <li>Buy more Salesforce storage <span>quick, but costly and paid again every year</span></li>
+        <li>An existing archiving app <span>more expensive</span></li>
+        <li class="chosen">Archive to the Google Drive they already had <span>cheaper storage, files stay on the record</span></li>
+      </ul></dd>
+      <dt>What we shipped</dt>
+      <dd>Scheduled (hourly, daily or weekly) and on-demand archiving for any standard or custom object. Archived files stay listed and openable on the Salesforce record, Drive access follows Salesforce sharing (including revocation), folders mirror record names, and every move is logged with dashboards. Setup is a no-code wizard, and access is scoped to the Shared Drives the customer nominates.</dd>
+      <dt>Outcome</dt>
+      <dd>Piloted at 99% job success. The insurer became a paying customer, saving $15K a year.</dd>
     </dl>
   </div>
 </dialog>
@@ -1003,9 +1046,9 @@
   <div class="dlg">
     <button class="x" aria-label="Close case study"><svg class="icon"><use href="#i-x"/></svg></button>
     <h2 id="t-ia">Internal Assist</h2>
-    <p class="kind">GenAI assistant for support reps on Agentforce with RAG. My role: led the build, scope, guardrails and go-to-market.</p>
+    <p class="kind">GenAI assistant for support reps on Agentforce with RAG. My role: led the build, scope, chat UX, guardrails and go-to-market.</p>
     <div class="stats">
-      <div><b>1 month</b>to MVP</div>
+      <div><b>6 weeks</b>to MVP</div>
       <div><b>2 months</b>to full build</div>
       <div><b>Evals</b>set before launch</div>
     </div>
@@ -1024,7 +1067,7 @@
       <dt>Quality</dt>
       <dd>I set KPIs and accuracy evals before launch, so we could measure whether answers were right, not just whether reps used it.</dd>
       <dt>What I cut</dt>
-      <dd>Sentiment analysis and multi-language support, to ship the MVP in a month. The full build followed a month later.</dd>
+      <dd>Sentiment analysis and multi-language support, to ship the MVP in 6 weeks. The full build was done within 2 months.</dd>
     </dl>
   </div>
 </dialog>
@@ -1036,6 +1079,7 @@
     <p class="kind">Salesforce security product for admins and security leads. My role: market research, vision, roadmap, PRD, UI/UX and the AI-assisted MVP build.</p>
     <div class="stats">
       <div><b>4h → 30m</b>typical review</div>
+      <div><b>8×</b>faster</div>
       <div><b>40</b>checks, 6 domains</div>
       <div><b>4 weeks</b>to MVP</div>
       <div><b>5</b>pilot orgs</div>
