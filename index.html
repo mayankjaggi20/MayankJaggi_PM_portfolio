@@ -753,6 +753,92 @@
         </div>
       </details>
     </div>
+
+    <!-- LITTLE LANTERN (personal project) -->
+<div class="side" style="margin-top:20px">
+      <div>
+        <div class="k">Personal project</div>
+        <h3>Little Lantern: AI table-booking agent</h3>
+        <p>Small restaurants miss bookings when the phone rings mid-service, and in India guests would rather message than call. So I built a Claude agent that books tables in a WhatsApp-style chat for Little Lantern, a fictional 5-table restaurant. It checks live availability, books, cancels and answers questions on the menu, hours and dietary options.</p>
+        <p style="margin-top:12px">Every booking lands on a restaurant dashboard with a floor plan by time, a bookings list and chat transcripts. The agent never says a table is free without checking, gets an explicit yes before it books, and the database makes double-booking impossible. Hard spend caps keep the public demo cheap to run.</p>
+        <div class="chips-dark"><span>Claude API</span><span>Tool use</span><span>Next.js</span><span>Supabase</span><span>Vercel</span></div>
+        <div class="actions" style="margin-top:20px">
+          <a class="pill side-link" style="margin-top:0" href="https://mayank-restro-booking.vercel.app" target="_blank" rel="noopener"><svg class="icon"><use href="#i-ext"/></svg>Try it live</a>
+          <a class="pill side-link" style="margin-top:0" href="https://github.com/mayankjaggi20/mayank-restro-booking" target="_blank" rel="noopener"><svg class="icon"><use href="#i-code"/></svg>GitHub</a>
+        </div>
+      </div>
+      <ol class="flow" aria-label="How it works">
+        <li>Guest asks in chat <span>"Table for 4, Saturday 8?"</span></li>
+        <li>Agent checks live availability <span>a tool call, never a guess</span></li>
+        <li>Summary, then an explicit yes <span>before anything is booked</span></li>
+        <li class="out">Booked with a reference <span style="color:inherit">live on the dashboard</span></li>
+      </ol>
+      <details class="scale">
+        <summary class="scale-sum"><span><svg class="icon"><use href="#i-doc"/></svg>How I built it: product decisions</span><span class="scale-meta">Live demo, Dec 2026 <svg class="icon chev"><use href="#i-chev"/></svg></span></summary>
+        <div class="acc">
+          <details open>
+            <summary>The problem <span>Missed calls during service</span></summary>
+            <div class="acc-body"><ul>
+              <li>Small restaurants take bookings by phone, and the phone rings when staff are busiest.</li>
+              <li>In India, guests already message businesses on WhatsApp, so the booking should happen where they already are.</li>
+              <li>The agent platforms I researched sell to large enterprises, with no self-serve restaurant option. So I built a lean version myself.</li>
+            </ul></div>
+          </details>
+          <details>
+            <summary>Scope <span>Real but small: 5 tables, dinner only</span></summary>
+            <div class="acc-body">
+              <div class="pills"><div><b>5</b>tables, 2 to 6 seats</div><div><b>90 min</b>per booking</div><div><b>14 days</b>bookable ahead</div></div>
+              <ul>
+                <li>Seatings every 30 minutes from 7:00 to 9:30 PM, for parties of up to 6. Bigger groups are asked to call.</li>
+                <li>The smallest table that fits is assigned, so a couple doesn't take a 4-seater.</li>
+                <li>Menu, hours, location and veg, vegan and Jain questions are answered from the restaurant's config. Anything off-topic is politely declined.</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>How the agent works <span>4 tools, confirm before booking</span></summary>
+            <div class="acc-body">
+              <div class="pills"><div><b>4</b>tools</div><div><b>4</b>tool rounds per message, max</div><div><b>20</b>messages of history</div></div>
+              <ul>
+                <li><b>Claude Haiku 5.5 with tool use</b>, the cheapest Claude model: check availability, create a booking, find bookings by phone, cancel a booking.</li>
+                <li>It must check availability before saying a time is free. It collects name and phone, sends a summary and books only after an explicit yes, then shares a booking reference.</li>
+                <li>Cancelling needs the reference and phone number, or a lookup by phone first.</li>
+                <li>The prompt carries a 15-day calendar, so "tomorrow" or "Saturday" resolves to the right date.</li>
+                <li>The agent doesn't depend on the channel, so the planned WhatsApp channel reuses the same agent and database.</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>Under the hood <span>Next.js, Supabase, Vercel</span></summary>
+            <div class="acc-body"><ul>
+              <li><b>Next.js 16 on Vercel</b>, with serverless API routes. The Anthropic TypeScript SDK calls Claude, with prompt caching on the static system prompt.</li>
+              <li><b>Supabase Postgres</b> stores bookings, conversations, messages and a usage log. Row-level security is on for every table with no public policies; only the server reads and writes.</li>
+              <li>The server keeps the chat history; the browser sends only the newest message.</li>
+              <li>The dashboard refreshes every 4 seconds: a floor plan of tables by 30-minute slots, a bookings list with channel badges, and full transcripts.</li>
+            </ul></div>
+          </details>
+          <details>
+            <summary>Trust and guardrails <span>No double-bookings, no runaway costs</span></summary>
+            <div class="acc-body">
+              <div class="pills"><div><b>₹20</b>daily budget</div><div><b>₹100</b>weekly budget</div><div><b>20</b>messages per IP per 10 min</div></div>
+              <ul>
+                <li><b>Double-booking is impossible at the database level.</b> A Postgres exclusion constraint blocks overlapping bookings for the same table. If two guests confirm at once, the second booking moves to the next free table.</li>
+                <li>The server re-checks everything the model asks for: dates, slots, party size and phone format.</li>
+                <li>Exact daily and weekly spend caps, 25 messages per chat, 500 characters per message and 400 output tokens per reply, with the Anthropic Console monthly cap as a backstop.</li>
+                <li>The dashboard is public for the demo, so phone numbers are masked on the server.</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>Testing and what's next <span>WhatsApp channel next</span></summary>
+            <div class="acc-body"><ul>
+              <li>Tested with 23 booking-logic unit checks, a race-condition test, schema tests on a local Postgres, end-to-end runs against a mock Claude API, and live tests.</li>
+              <li>Built in phases: a prototype with browser storage, then Supabase. Next is a real WhatsApp channel through the Meta WhatsApp Cloud API, on the same agent and database.</li>
+            </ul></div>
+          </details>
+        </div>
+      </details>
+    </div>
   </div>
 </section>
 
