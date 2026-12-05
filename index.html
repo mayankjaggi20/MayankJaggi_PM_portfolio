@@ -759,7 +759,7 @@
       <div>
         <div class="k">Personal project</div>
         <h3>Little Lantern: AI table-booking agent</h3>
-        <p>Small restaurants miss bookings when the phone rings mid-service, and in India guests would rather message than call. So I built a Claude agent that books tables in a WhatsApp-style chat for Little Lantern, a fictional 5-table restaurant. It checks live availability, books, cancels and answers questions on the menu, hours and dietary options.</p>
+        <p>Small restaurants miss bookings when the phone rings mid-service, and in India guests would rather message than call. So I built a Claude agent that books tables in a WhatsApp-style chat for Little Lantern, a fictional 5-table restaurant. It checks live availability, books, cancels and answers questions on hours and location, with guardrails like one booking per guest per day.</p>
         <p style="margin-top:12px">Every booking lands on a restaurant dashboard with a floor plan by time, a bookings list and chat transcripts. The agent never says a table is free without checking, gets an explicit yes before it books, and the database makes double-booking impossible. Hard spend caps keep the public demo cheap to run.</p>
         <div class="chips-dark"><span>Claude API</span><span>Tool use</span><span>Next.js</span><span>Supabase</span><span>Vercel</span></div>
         <div class="actions" style="margin-top:20px">
@@ -791,7 +791,7 @@
               <ul>
                 <li>Seatings every 30 minutes from 7:00 to 9:30 PM, for parties of up to 6. Bigger groups are asked to call.</li>
                 <li>The smallest table that fits is assigned, so a couple doesn't take a 4-seater.</li>
-                <li>Menu, hours, location and veg, vegan and Jain questions are answered from the restaurant's config. Anything off-topic is politely declined.</li>
+                <li>Hours, location and booking-policy questions are answered from the restaurant's config. The menu isn't shared with the agent, so it never invents dishes or prices. Anything off-topic is politely declined.</li>
               </ul>
             </div>
           </details>
