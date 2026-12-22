@@ -83,14 +83,14 @@
   .head p{margin:0;color:var(--muted);max-width:46ch}
 
   /* Journey */
-  .journey{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:j}
-  .journey li{position:relative;padding:0 24px 0 0}
+  .journey{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:j}
+  .journey li{position:relative;padding:0 22px 0 0}
   .journey li::before{content:"";display:block;height:2px;background:var(--ink);margin:0 0 22px 18px}
   .journey li:last-child::before{background:linear-gradient(90deg,var(--ink) 40%,transparent)}
   .journey .dot{position:absolute;top:-8px;left:0;width:18px;height:18px;border-radius:50%;border:2px solid var(--ink);background:var(--paper)}
   .journey li.now .dot{background:var(--marigold)}
   .journey .when{font-size:14px;color:var(--muted)}
-  .journey h3{font-size:22px;margin:2px 0 4px}
+  .journey h3{font-size:clamp(19px,1.55vw,22px);margin:2px 0 4px}
   .journey .gain{font-weight:600;font-size:15px;margin-bottom:8px}
   .journey p{font-size:15px;color:var(--muted);margin:0}
 
@@ -126,8 +126,10 @@
   .tags{display:flex;flex-wrap:wrap;gap:6px}
   .tags span{font-size:12.5px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
   .pts{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
-  .pts li{display:grid;grid-template-columns:76px 1fr;gap:10px}
-  .pts b{font-weight:600}
+  .pts li{display:block;line-height:1.5}
+  /* Run-in label: the text flows under the label, so no empty column below it */
+  .pts b{font-weight:600;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--cobalt)}
+  .pts b::after{content:"\2014" / "";margin:0 7px 0 6px;color:var(--line);letter-spacing:0;font-weight:400}
   .pm{display:flex;flex-direction:column;align-items:flex-end;text-align:right;border-left:1px dashed var(--line);padding-left:24px;min-height:100%}
   .pm .num{font-family:var(--serif);font-size:52px;line-height:1;background:linear-gradient(transparent 62%,var(--marigold) 62%,var(--marigold) 92%,transparent 92%);padding:0 4px}
   .pm .num.nowrap{white-space:nowrap;font-size:40px}
@@ -147,11 +149,6 @@
   .take .th .why{margin:0}
 
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .how{background:var(--paper-2);padding:64px 0}
-  .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
-  .pr{border-top:2px solid var(--ink);padding-top:20px}
-  .pr .big{font-family:var(--serif);font-size:clamp(22px,2.3vw,28px);line-height:1.2;margin:0 0 14px}
-  .pr .proof{font-size:15px;color:var(--muted);margin:0}
   .sketch{width:100%;max-width:240px;height:auto;margin:0 0 14px;display:block}
 
   .notes{display:grid;gap:0;border-top:1.5px solid var(--ink)}
@@ -322,14 +319,19 @@
 
 
   .next{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .next li{padding:28px;border-radius:20px;border:1.5px solid var(--ink);background:var(--card)}
-  .next .ic{width:48px;height:48px;border-radius:13px;background:var(--marigold);display:grid;place-items:center;margin-bottom:18px;border:1.5px solid var(--ink)}
+  .next li{padding:22px 24px;border-radius:20px;border:1.5px solid var(--ink);background:var(--card);display:flex;align-items:center;gap:16px}
+  .next .ic{width:48px;height:48px;flex:none;border-radius:13px;background:var(--marigold);display:grid;place-items:center;border:1.5px solid var(--ink)}
   .next .ic .icon{width:24px;height:24px}
-  .next h3{font-size:23px;margin-bottom:8px}
-  .next p{margin:0;font-size:15.5px;color:var(--muted)}
+  .next h3{font-size:23px;margin:0}
   /* Contact */
   .contact{background:var(--ink);color:var(--paper);padding:80px 0 40px;margin-top:20px}
-  .contact h2{font-size:clamp(34px,4.6vw,56px);max-width:16ch;margin-bottom:28px}
+  .contact h2{font-size:clamp(34px,4.6vw,56px);max-width:18ch;margin-bottom:28px}
+  .roles{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+  .roles .lbl{font-size:14px;font-weight:600;margin-right:4px}
+  .roles .chip{font-size:14px;font-weight:500;padding:4px 12px;border-radius:999px;white-space:nowrap}
+  .contact .roles{margin:-12px 0 26px}
+  .contact .roles .lbl{color:#8E9B93}
+  .contact .roles .chip{border:1px solid #56625B;color:var(--paper)}
   .contact .pill{border-color:var(--paper);color:var(--paper)}
   .contact .actions{gap:6px}
   .contact .actions .pill{padding:10px 13px;gap:6px;font-size:14.5px;white-space:nowrap}
@@ -353,15 +355,14 @@
     .nav ul a{display:block;padding:11px 0;color:var(--ink)}
     .hero .grid{grid-template-columns:1fr;gap:32px}
     .portrait{max-width:220px}
-    .journey{grid-template-columns:1fr 1fr;gap:36px 0}
+    .journey{grid-template-columns:repeat(3,1fr);gap:36px 0}
     .prow{grid-template-columns:1fr;gap:18px}
     .pm{align-items:flex-start;text-align:left;border-left:0;border-top:1px dashed var(--line);padding:16px 0 0}
     .more{grid-template-columns:1fr 1fr}
     .side,.band,.admire,.past{grid-template-columns:1fr}
-    .next,.principles,.note{grid-template-columns:1fr}
+    .next,.note{grid-template-columns:1fr}
     .uses{grid-template-columns:1fr 1fr}
     .note{gap:10px}
-    .principles{gap:28px}
     .head{flex-direction:column;align-items:flex-start}
   }
   @media (max-width:560px){
@@ -391,7 +392,6 @@
     .wins.three li:last-child{grid-column:1/-1}
     .dlg{padding:28px 22px}
     .pdo{grid-template-columns:1fr;gap:2px}
-    .pts li{grid-template-columns:1fr;gap:0}
     .pdo dd{margin-bottom:14px}
     .options li{flex-direction:column;gap:2px}
     .options li span{text-align:left}
@@ -414,6 +414,7 @@
   .edu .logo.wide{padding:8px 10px}
   .journey .logo{width:112px;height:48px;padding:10px 16px;margin:0 0 14px}
   .journey .logo.tall{padding:4px 16px}
+  .journey .logo.wide{padding:6px 5px}
   .edu .logo{width:132px}
   .edu .logo.tall{padding:5px 14px}
   .co .logo{width:148px;height:77px;padding:15px 19px}
@@ -453,24 +454,38 @@
     .wins.three li:last-child{grid-column:1/-1}
     .rotator blockquote{font-size:17px}
 
-    .principles{grid-template-columns:repeat(3,1fr);gap:24px}
     .note{grid-template-columns:230px 1fr;gap:24px;padding:20px 0}
     .note h3{font-size:22px}
     .next{grid-template-columns:repeat(3,1fr);gap:14px}
-    .next li{padding:20px}
-    .next .ic{margin-bottom:12px}
+    .next li{padding:16px 18px;gap:12px}
+    .next .ic{width:44px;height:44px}
     .next h3{font-size:19px}
-    .next p{font-size:14.5px}
     #about .band{grid-template-columns:1fr 1fr;gap:32px}
     .uses{gap:12px;margin-bottom:36px}
     .uses li{display:grid;grid-template-columns:40px 1fr;column-gap:14px;padding:16px}
     .uses .ic{grid-row:1/span 2;margin:0}
   }
 
+  /* Experience cards stay stacked on every phone, landscape included (e.g. 844x390, 932x430).
+     Side by side only when the screen is at least 768 wide AND 600 tall: tablets, laptops */
+  @media (max-width:767px), (max-height:599px){
+    .past{grid-template-columns:1fr}
+  }
+  /* Large phones and landscape phones: the stacked cards are wide, so header in a row and three wins across */
+  @media (min-width:561px) and (max-width:767px), (min-width:561px) and (max-height:599px){
+    .co header{flex-direction:row;align-items:center;gap:16px}
+    .wins.three{grid-template-columns:repeat(3,1fr)}
+    .wins.three li:last-child{grid-column:auto}
+  }
+
   /* Phones: shorter page. Kept last so it wins over the logo rules above */
   @media (max-width:560px){
     .fold:not(.show){display:none}
     .m-hide{display:none!important}
+    .roles{gap:6px}
+    .roles .lbl{width:100%;font-size:13.5px}
+    .roles .chip{font-size:13.5px;padding:3px 10px}
+    .contact .roles{margin:-14px 0 22px}
     span.m-only{display:inline!important}
     .wins li > span.m-only{display:block!important}
     a.pill.m-only{display:inline-flex!important}
@@ -488,7 +503,6 @@
     section{padding:36px 0}
     section#journey{padding-top:20px}
     .head{margin-bottom:20px;gap:8px}
-    .how{padding:36px 0;margin-bottom:36px!important}
     .contact{padding:48px 0 28px}
     .contact footer{margin-top:36px}
 
@@ -504,6 +518,7 @@
     .journey li{display:grid;grid-template-columns:96px 1fr;column-gap:14px;padding:14px 0;border-top:1px solid var(--line)}
     .journey li::before,.journey .dot{display:none}
     .journey .logo{width:96px;height:44px;padding:8px 12px;margin:0;grid-row:1/span 4}
+    .journey .logo.wide{padding:5px 4px}
     .journey li > *:not(.logo){grid-column:2}
     .journey h3{font-size:19px}
     .journey + .range{margin-top:12px;padding-top:16px}
@@ -531,10 +546,14 @@
     .dots button,.dots button:first-child{padding:18px 8px}
     .dots{margin:-6px 0 0 -8px}
     .co .dots{margin-bottom:0}
+    /* Deloitte/Akamai: collapsed by default (script adds .can-fold), tap "Show more" for full text + quotes */
+    .co.can-fold:not(.open) .rotator{display:none}
+    .co.open span.m-hide{display:inline!important}
+    .co.open .wins li > span.m-hide{display:block!important}
+    .co.open span.m-only{display:none!important}
+    .co .co-fold{margin:8px 0 -10px}
+    .co.open .award{margin-top:16px}
 
-    .principles{gap:20px}
-    .pr{padding-top:14px}
-    .pr .big{margin-bottom:6px}
     .uses{gap:0;margin-bottom:28px}
     .uses li{display:grid;grid-template-columns:40px 1fr;column-gap:14px;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 0}
     .uses .ic{grid-row:1/span 2;margin:0}
@@ -543,9 +562,9 @@
     .note h3{font-size:21px}
     .fav{margin-top:20px;padding:20px;gap:8px}
     .next{gap:12px}
-    .next li{padding:18px 20px;display:grid;grid-template-columns:44px 1fr;column-gap:14px}
-    .next .ic{width:44px;height:44px;margin:0;grid-row:1/span 2}
-    .next h3{font-size:20px;margin-bottom:4px}
+    .next li{padding:14px 18px;gap:14px}
+    .next .ic{width:44px;height:44px}
+    .next h3{font-size:20px}
 
     .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
     .stats div{padding:10px 12px}
@@ -636,9 +655,17 @@
   <div class="wrap">
     <div class="head">
       <h2>Journey so far</h2>
-      <p>Each step added a layer: technology, product, business, then leadership.</p>
+      <p>Each step added a layer: engineering, technology, product, business, then leadership.</p>
     </div>
     <ol class="journey">
+      <li>
+        <span class="dot"></span>
+        <div class="logo wide" data-name="" data-mono="V"><img src="logos/vit.png" alt=""></div>
+        <div class="when">2014 to 2018</div>
+        <h3>VIT Vellore</h3>
+        <div class="gain">Tech foundations</div>
+        <p>B.Tech in Computer Science Engineering.</p>
+      </li>
       <li>
         <span class="dot"></span>
         <div class="logo" data-name="" data-mono="D"><img src="logos/deloitte.svg" alt=""></div>
@@ -906,8 +933,8 @@
       <div>
         <div class="k">Personal project</div>
         <h3>Little Lantern: AI table-booking agent</h3>
-        <p><span class="m-hide">Small restaurants miss bookings when the phone rings mid-service, and in India guests would rather message than call. So I built a Claude agent that books tables in a WhatsApp-style chat for Little Lantern, a fictional 5-table restaurant. It checks live availability, books, cancels and answers questions on hours and location, with guardrails like one booking per guest per day.</span><span class="m-only">Restaurants miss bookings when the phone rings mid-service, and Indian guests prefer messaging. So I built a Claude agent that books tables in a WhatsApp-style chat for Little Lantern, a fictional restaurant, checking live availability first.</span></p>
-        <p style="margin-top:12px" data-fold="More about it">Every booking lands on a restaurant dashboard with a floor plan by time, a bookings list and chat transcripts. The agent never says a table is free without checking, gets an explicit yes before it books, and the database makes double-booking impossible. Hard spend caps keep the public demo cheap to run.</p>
+        <p><span class="m-hide">Restaurants miss bookings when the phone rings mid-service, and Indian guests prefer messaging. I built a Claude agent that books tables in a WhatsApp-style chat for Little Lantern, a fictional 5-table restaurant. It checks live availability, books, cancels and answers questions, capped at one booking per guest per day.</span><span class="m-only">Restaurants miss bookings when the phone rings mid-service, and Indian guests prefer messaging. So I built a Claude agent that books tables in a WhatsApp-style chat for Little Lantern, a fictional restaurant, checking live availability first.</span></p>
+        <p style="margin-top:12px" data-fold="More about it">Bookings show on the restaurant's dashboard: a floor plan by time, a bookings list and chat transcripts. The agent never calls a table free without checking and gets an explicit yes before booking; the database blocks double-booking. Spend caps keep the demo cheap.</p>
         <div class="chips-dark"><span>Claude API</span><span>Tool use</span><span>Next.js</span><span>Supabase</span><span>Vercel</span></div>
         <div class="actions" style="margin-top:20px">
           <a class="pill side-link" style="margin-top:0" href="https://mayank-restro-booking.vercel.app" target="_blank" rel="noopener"><svg class="icon"><use href="#i-ext"/></svg>Try it live</a>
@@ -1028,27 +1055,6 @@
         <p>Make the booking confirmation page simpler, so the key details are easier to find.</p>
         </div>
       </article>
-    </div>
-  </div>
-</section>
-
-<!-- HOW I WORK -->
-<section id="how" class="how" style="margin-bottom:76px">
-  <div class="wrap">
-    <h2 class="sr">How I work</h2>
-    <div class="principles">
-      <div class="pr">
-        <p class="big">Find the real gap, not the requested feature.</p>
-        <p class="proof">Trainers asked for help with repeat questions. The real gap was that new assistants had nowhere safe to practise, so I built a simulator instead of more docs.</p>
-      </div>
-      <div class="pr">
-        <p class="big">Cut on purpose, then ship.</p>
-        <p class="proof">Every v1 I've led dropped something deliberately: reporting from Todorocket, sentiment analysis from Internal Assist. Shipping in weeks beat shipping everything.</p>
-      </div>
-      <div class="pr">
-        <p class="big">Say what the number really means.</p>
-        <p class="proof">If a result is client-reported or a before-and-after comparison, I say so. If there's no adoption data yet, I say that too.</p>
-      </div>
     </div>
   </div>
 </section>
@@ -1191,23 +1197,20 @@
   <div class="wrap">
     <div class="head">
       <h2>What I want next</h2>
-      <p>The kind of role I'm looking for, and why.</p>
+      <p>The kind of role I'm looking for.</p>
     </div>
     <ul class="next">
       <li>
         <span class="ic"><svg class="icon"><use href="#i-scale"/></svg></span>
         <h3>Bigger scale</h3>
-        <p>Most of my products have served one client or one company at a time. I want to build for far more users, where scale changes every decision: data, experiments, reliability and rollout.</p>
       </li>
       <li>
         <span class="ic"><svg class="icon"><use href="#i-people"/></svg></span>
         <h3>Strong product people</h3>
-        <p>I want to work alongside experienced PMs, designers and engineers, and learn how great product teams make their calls.</p>
       </li>
       <li>
         <span class="ic"><svg class="icon"><use href="#i-spark"/></svg></span>
         <h3>Hands-on AI</h3>
-        <p>I already build with Claude Code and Agentforce. I want to go deeper, shipping AI that makes people's work more efficient and their lives simpler.</p>
       </li>
     </ul>
   </div>
@@ -1218,7 +1221,8 @@
 <!-- CONTACT -->
 <div class="contact" id="contact">
   <div class="wrap">
-    <h2>Hiring a technical product manager? Let's talk.</h2>
+    <h2>Hiring a product manager? Let's talk.</h2>
+    <div class="roles" id="roles"><span class="lbl">Roles I'm open to</span><span class="chip">Product Manager</span><span class="chip">Technical Product Manager</span><span class="chip">AI Product Manager</span></div>
     <div class="actions">
       <a class="pill dark" href="mailto:mayank.jaggi20@gmail.com"><svg class="icon"><use href="#i-mail"/></svg>mayank.jaggi20@gmail.com</a>
       <a class="pill" href="https://linkedin.com/in/jaggimayank" target="_blank" rel="noopener"><svg class="icon"><use href="#i-ext"/></svg>linkedin.com/in/jaggimayank</a>
@@ -1425,6 +1429,21 @@
     b.firstChild.textContent = el.dataset.fold;
     b.addEventListener('click', function(){ b.setAttribute('aria-expanded', el.classList.toggle('show') ? 'true' : 'false'); });
     el.classList.add('fold'); el.before(b);
+  });
+  // Phones only: Deloitte/Akamai cards show a short version with a Show more / Show less button
+  document.querySelectorAll('.past .co').forEach(function(card, n){
+    var b = document.createElement('button');
+    if (!card.id) card.id = 'co-' + n;
+    b.type = 'button'; b.className = 'fold-btn co-fold'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', card.id);
+    b.innerHTML = '<span>Show more</span><svg class="icon" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    b.setAttribute('aria-label', 'Show more about ' + card.querySelector('h3').textContent.trim());
+    b.addEventListener('click', function(){
+      var o = card.classList.toggle('open');
+      b.setAttribute('aria-expanded', o ? 'true' : 'false');
+      b.firstChild.textContent = o ? 'Show less' : 'Show more';
+      b.setAttribute('aria-label', (o ? 'Show less about ' : 'Show more about ') + card.querySelector('h3').textContent.trim());
+    });
+    card.classList.add('can-fold'); card.appendChild(b);
   });
   // Phone and tablet menu
   (function(){
