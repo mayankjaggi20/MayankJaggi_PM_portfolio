@@ -126,10 +126,8 @@
   .tags{display:flex;flex-wrap:wrap;gap:6px}
   .tags span{font-size:12.5px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
   .pts{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
-  .pts li{display:block;line-height:1.5}
-  /* Run-in label: the text flows under the label, so no empty column below it */
-  .pts b{font-weight:600;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--cobalt)}
-  .pts b::after{content:"\2014" / "";margin:0 7px 0 6px;color:var(--line);letter-spacing:0;font-weight:400}
+  .pts li{display:grid;grid-template-columns:76px 1fr;gap:10px}
+  .pts b{font-weight:600}
   .pm{display:flex;flex-direction:column;align-items:flex-end;text-align:right;border-left:1px dashed var(--line);padding-left:24px;min-height:100%}
   .pm .num{font-family:var(--serif);font-size:52px;line-height:1;background:linear-gradient(transparent 62%,var(--marigold) 62%,var(--marigold) 92%,transparent 92%);padding:0 4px}
   .pm .num.nowrap{white-space:nowrap;font-size:40px}
@@ -482,6 +480,10 @@
   @media (max-width:560px){
     .fold:not(.show){display:none}
     .m-hide{display:none!important}
+    /* Phones: run-in label, so the text flows under it */
+    .pts li{display:block;line-height:1.5}
+    .pts b{font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--cobalt)}
+    .pts b::after{content:"\2014" / "";margin:0 7px 0 6px;color:var(--line);letter-spacing:0;font-weight:400}
     .roles{gap:6px}
     .roles .lbl{width:100%;font-size:13.5px}
     .roles .chip{font-size:13.5px;padding:3px 10px}
