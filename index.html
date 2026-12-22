@@ -583,6 +583,34 @@
     .js .is-in .hl{background-size:100% 32%}
     .js .is-in .pm .num{background-size:100% 30%}
   }
+
+  /* Motion: 10K scroll. A 4px marigold line under the sticky nav; the markup is added by script, so nothing shows without JS */
+  .km{position:absolute;left:0;right:0;top:100%;height:4px;background:var(--paper-2);pointer-events:none;z-index:1}
+  .km i{position:absolute;inset:0 auto 0 0;width:0;background:var(--marigold);border-right:2px solid var(--ink)}
+  .km-l{position:absolute;top:9px;right:max(28px,calc((100% - 1120px) / 2 + 28px));font-size:12px;font-weight:600;line-height:1.4;white-space:nowrap;color:var(--muted);background:rgba(238,240,234,.94);padding:2px 8px;border-radius:999px;border:1px solid var(--line);font-variant-numeric:tabular-nums;opacity:0}
+  .km-l.on{opacity:1}
+  .km-l.done{background:var(--marigold);color:var(--ink);border-color:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){.km-l{transition:opacity .2s,background-color .3s,color .3s,border-color .3s}}
+  @media (max-width:960px){.nav ul{z-index:2}}
+  @media (max-width:560px){.km-l{right:20px}}
+  @media print{.km{display:none}}
+
+  /* Motion: reveal on scroll. Cards and headings below the first screen fade and rise 12px once */
+  @media (prefers-reduced-motion:no-preference){
+    .js .rv{opacity:0;transform:translateY(12px);transition:opacity .45s ease-out var(--rv-d,0ms),transform .45s cubic-bezier(.2,.7,.2,1) var(--rv-d,0ms)}
+    .js .rv.rv-in{opacity:1;transform:none}
+  }
+  @media print{.js .rv{opacity:1;transform:none}}
+
+  /* Motion: journey timeline draws left to right, dots pop in as the line reaches them */
+  @media (prefers-reduced-motion:no-preference){
+    .js .journey.tl li::before{transform:scaleX(0);transform-origin:0 50%;transition:transform .1s linear var(--tl-d,0ms)}
+    .js .journey.tl .dot{opacity:0;transform:scale(.6);transition:opacity .18s ease-out var(--tl-d,0ms),transform .18s ease-out var(--tl-d,0ms)}
+    .js .journey.tl li:nth-child(2){--tl-d:100ms}.js .journey.tl li:nth-child(3){--tl-d:200ms}
+    .js .journey.tl li:nth-child(4){--tl-d:300ms}.js .journey.tl li:nth-child(5){--tl-d:400ms}
+    .js .journey.tl.tl-in li::before{transform:none}
+    .js .journey.tl.tl-in .dot{opacity:1;transform:none}
+  }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -1460,14 +1488,83 @@
     });
     card.classList.add('can-fold'); card.appendChild(b);
   });
-  // Highlighter draws in when the hero or a product card comes into view
-  (function(){
-    var els = document.querySelectorAll('.hero, .prow');
-    if (!('IntersectionObserver' in window)) { els.forEach(function(e){ e.classList.add('is-in'); }); return; }
+  // One shared in-view observer. inView(el, ratio, fn) runs fn once when at least that share of el is visible.
+  // Without IntersectionObserver every callback runs at once, so nothing stays hidden.
+  var inView = (function(){
+    if (!('IntersectionObserver' in window)) return function(el, t, fn){ fn(el); };
     var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-    }, {threshold: 0.35});
-    els.forEach(function(e){ io.observe(e); });
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        e.target._iv = e.target._iv.filter(function(c){ if (e.intersectionRatio >= c.t) { c.fn(e.target); return false; } return true; });
+        if (!e.target._iv.length) io.unobserve(e.target);
+      });
+    }, {threshold: [0, 0.35]});
+    return function(el, t, fn){ (el._iv = el._iv || []).push({t: t, fn: fn}); io.observe(el); };
+  })();
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Highlighter draws in when the hero or a product card comes into view
+  document.querySelectorAll('.hero, .prow').forEach(function(el){ inView(el, 0.35, function(){ el.classList.add('is-in'); }); });
+  // Motion: reveal on scroll. Only for elements below the first screen, so nothing already visible is hidden
+  (function(){
+    if (calm) return;
+    var last = null, k = 0;
+    document.querySelectorAll('main .head, .prow, .more, .side, .take, .co, .uses > li, .note, .next > li, .roles').forEach(function(el){
+      if (el.getBoundingClientRect().top < window.innerHeight || !el.offsetParent) return;
+      k = el.parentElement === last ? Math.min(k + 1, 3) : 0; last = el.parentElement;
+      el.style.setProperty('--rv-d', (k * 60) + 'ms');
+      el.classList.add('rv');
+      inView(el, 0, function(){ el.classList.add('rv-in'); });
+    });
+  })();
+  // Motion: metric count-up. Single whole numbers of 10 or more only (e.g. "−80%", "$15K"); always ends on the original text
+  (function(){
+    if (calm || !window.requestAnimationFrame) return;
+    document.querySelectorAll('.pm .num, .wins b').forEach(function(el){
+      var txt = el.textContent, m = txt.match(/^(\D*)(\d+)(\D*)$/);
+      if (!m || el.children.length || +m[2] < 10 || el.getBoundingClientRect().top < window.innerHeight) return;
+      inView(el, 0.35, function(){
+        var n = +m[2], t0 = null;
+        el.style.width = el.getBoundingClientRect().width + 'px'; // hold the final width: no layout shift while counting
+        el.style.whiteSpace = 'nowrap';
+        function step(t){
+          if (t0 === null) t0 = t;
+          var p = Math.min(1, (t - t0) / 600);
+          if (p < 1) { el.textContent = m[1] + Math.round(n * (1 - Math.pow(1 - p, 3))) + m[3]; requestAnimationFrame(step); }
+          else { el.textContent = txt; el.style.width = ''; el.style.whiteSpace = ''; }
+        }
+        requestAnimationFrame(step);
+      });
+    });
+  })();
+  // Motion: journey timeline draws in (decoration only, so it also runs when the timeline is on the first screen)
+  (function(){
+    var j = document.querySelector('.journey');
+    if (calm || !j) return;
+    j.classList.add('tl');
+    inView(j, 0.35, function(){ j.classList.add('tl-in'); });
+  })();
+  // Motion: 10K scroll. Progress line under the nav with a km label; "10K completed in 78 mins" at the end
+  (function(){
+    var nav = document.querySelector('.nav');
+    if (!nav) return;
+    var km = document.createElement('div');
+    km.className = 'km'; km.setAttribute('aria-hidden', 'true');
+    km.innerHTML = '<i></i><span class="km-l">10K completed in 78 mins</span>';
+    nav.appendChild(km);
+    var bar = km.firstChild, lbl = km.lastChild, queued = false, shown = '';
+    function upd(){
+      queued = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight, y = window.scrollY;
+      var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0, done = p >= 0.99, text = '10K completed in 78 mins';
+      bar.style.width = (p * 100) + '%';
+      if (text !== shown) { lbl.textContent = shown = text; }
+      lbl.classList.toggle('done', done);
+      lbl.classList.toggle('on', done);
+    }
+    function req(){ if (!queued) { queued = true; requestAnimationFrame(upd); } }
+    window.addEventListener('scroll', req, {passive: true});
+    window.addEventListener('resize', req);
+    upd();
   })();
   // Phone and tablet menu
   (function(){
