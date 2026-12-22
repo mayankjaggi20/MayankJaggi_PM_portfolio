@@ -418,6 +418,8 @@
   .edu .logo.tall{padding:5px 14px}
   .co .logo{width:148px;height:77px;padding:15px 19px}
 
+  .m-only{display:none!important}
+  .wins span span{display:inline}
   .fold-btn,.menu-btn .cross,.menu-btn[aria-expanded="true"] .bars{display:none}
   .menu-btn[aria-expanded="true"] .cross{display:inline}
 
@@ -468,6 +470,15 @@
   /* Phones: shorter page. Kept last so it wins over the logo rules above */
   @media (max-width:560px){
     .fold:not(.show){display:none}
+    .m-hide{display:none!important}
+    span.m-only{display:inline!important}
+    .wins li > span.m-only{display:block!important}
+    a.pill.m-only{display:inline-flex!important}
+    div.m-only{display:block!important}
+    .take-short p{margin:6px 0 0;font-size:15px}
+    .take-short b{font-weight:600}
+    .rotator blockquote:not(.on){display:none}
+    .role-line{margin-bottom:16px}
     .fold-btn{display:flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;font:inherit;font-size:15px;font-weight:600;color:var(--cobalt);cursor:pointer;text-align:left}
     .fold-btn .icon{width:17px;height:17px;transition:transform .2s}
     .fold-btn[aria-expanded="true"] .icon{transform:rotate(180deg)}
@@ -611,6 +622,7 @@
         </ul>
         <div class="actions">
           <a class="pill dark" href="mailto:mayank.jaggi20@gmail.com"><svg class="icon"><use href="#i-mail"/></svg>Email me</a>
+          <a class="pill m-only" href="tel:+919944363688"><svg class="icon"><use href="#i-phone"/></svg>+91 99443 63688</a>
           <a class="pill" href="MayankJaggi_PM_Resume.pdf" download="MayankJaggi_PM_Resume.pdf"><svg class="icon"><use href="#i-down"/></svg>Resume</a>
         </div>
       </div>
@@ -678,7 +690,7 @@
     <div class="rows">
       <article class="prow">
         <div class="pid">
-          <h3>AI quoting training simulator</h3>
+          <h3>AI-built quoting training simulator</h3>
           <p>Practice environment where new insurance assistants learn quoting before touching live client work.</p>
           <svg class="sketch" viewBox="0 0 240 120" aria-hidden="true">
             <rect x="1" y="1" width="238" height="118" rx="12" fill="#fff" stroke="#1C2420" stroke-width="1.5"/>
@@ -806,7 +818,7 @@
       <div>
         <div class="k">Personal project</div>
         <h3>AI-powered proposal generator</h3>
-        <p>I handle proposals at work, and every RFP meant prompting from scratch, with format and tone drifting each time. So I built a Claude-powered app that drafts a proposal from an RFP. It started as a hobby project; now I use a similar tool for every proposal I send.</p>
+        <p><span class="m-hide">I handle proposals at work, and every RFP meant prompting from scratch, with format and tone drifting each time. So I built a Claude-powered app that drafts a proposal from an RFP. It started as a hobby project; now I use a similar tool for every proposal I send.</span><span class="m-only">Every RFP meant prompting from scratch, with format and tone drifting. So I built a Claude-powered app that drafts a proposal from an RFP. I now use a similar tool for every proposal I send.</span></p>
         <p style="margin-top:12px" data-fold="More about it">Company info, team CVs, pricing, section templates and guardrails live in configurable files, so output stays consistent. It never invents claims, follows mandatory sections, tone and banned phrases, and lists its assumptions and open questions instead of guessing.</p>
         <a class="pill side-link" href="https://ai-powered-proposal-generator.vercel.app/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-ext"/></svg>Try it live</a>
       </div>
@@ -894,7 +906,7 @@
       <div>
         <div class="k">Personal project</div>
         <h3>Little Lantern: AI table-booking agent</h3>
-        <p>Small restaurants miss bookings when the phone rings mid-service, and in India guests would rather message than call. So I built a Claude agent that books tables in a WhatsApp-style chat for Little Lantern, a fictional 5-table restaurant. It checks live availability, books, cancels and answers questions on hours and location, with guardrails like one booking per guest per day.</p>
+        <p><span class="m-hide">Small restaurants miss bookings when the phone rings mid-service, and in India guests would rather message than call. So I built a Claude agent that books tables in a WhatsApp-style chat for Little Lantern, a fictional 5-table restaurant. It checks live availability, books, cancels and answers questions on hours and location, with guardrails like one booking per guest per day.</span><span class="m-only">Restaurants miss bookings when the phone rings mid-service, and Indian guests prefer messaging. So I built a Claude agent that books tables in a WhatsApp-style chat for Little Lantern, a fictional restaurant, checking live availability first.</span></p>
         <p style="margin-top:12px" data-fold="More about it">Every booking lands on a restaurant dashboard with a floor plan by time, a bookings list and chat transcripts. The agent never says a table is free without checking, gets an explicit yes before it books, and the database makes double-booking impossible. Hard spend caps keep the public demo cheap to run.</p>
         <div class="chips-dark"><span>Claude API</span><span>Tool use</span><span>Next.js</span><span>Supabase</span><span>Vercel</span></div>
         <div class="actions" style="margin-top:20px">
@@ -990,7 +1002,8 @@
           <div class="logo" data-name="" data-mono="GP"><img src="logos/google-photos.png" alt=""></div>
           <div><h3>Google Photos</h3><p class="why">AI that disappears into the job.</p></div>
         </div>
-        <div data-fold="What works, and what I'd change">
+        <div class="m-only take-short"><p>Finds "dog on the beach" without any tagging, and backs up across devices.</p><p><b>I'd change:</b> smoother album sharing between iPhone and Android.</p></div>
+        <div class="m-hide">
         <ul>
           <li>Search "dog on the beach" and it works without tagging a single photo.</li>
           <li>Auto backup means you know your photos are safe, and you can use them across devices.</li>
@@ -1004,7 +1017,8 @@
           <div class="logo" data-name="" data-mono="B."><img src="logos/booking.png" alt=""></div>
           <div><h3>Booking.com</h3><p class="why">Makes choosing a stay easy.</p></div>
         </div>
-        <div data-fold="What works, and what I'd change">
+        <div class="m-only take-short"><p>Simple booking, useful filters, and a map of what's nearby.</p><p><b>I'd change:</b> a simpler confirmation page.</p></div>
+        <div class="m-hide">
         <ul>
           <li>Booking is simple, start to finish.</li>
           <li>Plenty of filters to narrow down the options.</li>
@@ -1052,11 +1066,11 @@
           <div class="logo" data-name="" data-mono="D"><img src="logos/deloitte.svg" alt=""></div>
           <div><h3><a class="co-link" href="https://www.deloitte.com" target="_blank" rel="noopener">Deloitte <svg class="icon"><use href="#i-ext"/></svg></a></h3><span>Analyst to Consultant<br>Aug 2018 to Mar 2022</span></div>
         </header>
-        <p class="role-line">Built Salesforce products and integrations for global insurance and media clients, growing from developer to leading a 3-person team and acting as client point of contact.</p>
+        <p class="role-line"><span class="m-hide">Built Salesforce products and integrations for global insurance and media clients, growing from developer to leading a 3-person team and acting as client point of contact.</span><span class="m-only">Built Salesforce products for insurance and media clients, growing from developer to leading a 3-person team.</span></p>
         <ul class="wins three">
-          <li><b>&lt;5 min</b><span>quotes at NYSIF, which insures 139K employers</span></li>
-          <li><b>8 → 1</b><span>legacy systems unified in Disney's promotions planner</span></li>
-          <li><b>1K → 50K</b><span>influencers on EA's platform, a scale-up I co-designed</span></li>
+          <li><b>&lt;5 min</b><span>quotes at NYSIF<span class="m-hide">, which insures 139K employers</span></span></li>
+          <li><b>8 → 1</b><span>legacy systems unified <span class="m-hide">in Disney's promotions planner</span><span class="m-only">for Disney</span></span></li>
+          <li><b>1K → 50K</b><span>influencers on EA's platform<span class="m-hide">, a scale-up I co-designed</span></span></li>
         </ul>
         <div class="rotator" data-interval="10000" role="region" aria-roledescription="carousel" aria-label="Recommendations from Deloitte managers">
           <div class="slides">
@@ -1074,10 +1088,10 @@
           <div class="logo" data-name="" data-mono="Ak"><img src="logos/akamai.png" alt=""></div>
           <div><h3><a class="co-link" href="https://www.akamai.com" target="_blank" rel="noopener">Akamai Technologies <svg class="icon"><use href="#i-ext"/></svg></a></h3><span>Software Engineer II<br>Mar 2022 to Apr 2023</span></div>
         </header>
-        <p class="role-line">Built and improved Akamai's internal Service Cloud helpdesk: gathered requirements from helpdesk stakeholders, led 4 developers and automated incident handling.</p>
+        <p class="role-line"><span class="m-hide">Built and improved Akamai's internal Service Cloud helpdesk: gathered requirements from helpdesk stakeholders, led 4 developers and automated incident handling.</span><span class="m-only">Improved Akamai's internal helpdesk, leading 4 developers.</span></p>
         <ul class="wins">
-          <li><b>−80%</b><span>ticket creation time with automated incident creation, triage and routing via MuleSoft</span></li>
-          <li><b>+13%</b><span>helped lift employee satisfaction in a year for a 9,000-person helpdesk</span></li>
+          <li><b>−80%</b><span>ticket creation time<span class="m-hide"> with automated incident creation, triage and routing via MuleSoft</span><span class="m-only">, with automated routing</span></span></li>
+          <li><b>+13%</b><span class="m-hide">helped lift employee satisfaction in a year for a 9,000-person helpdesk</span><span class="m-only">employee satisfaction in a year</span></li>
         </ul>
         <div class="rotator" data-interval="10000" role="region" aria-roledescription="carousel" aria-label="Recommendations from Akamai colleagues">
           <div class="slides">
@@ -1220,7 +1234,7 @@
 <dialog id="case-sim" data-link="quoting-simulator" aria-labelledby="t-sim">
   <div class="dlg">
     <button class="x" aria-label="Close case study"><svg class="icon"><use href="#i-x"/></svg></button>
-    <h2 id="t-sim">AI quoting training simulator</h2>
+    <h2 id="t-sim">AI-built quoting training simulator</h2>
     <p class="kind">0-to-1 product for a US insurer's virtual assistant (VA) team. My role: discovery, PRD, CEO pitch, go-to-market, prioritization after launch.</p>
     <div class="stats">
       <div><b>½</b>ramp time</div>
