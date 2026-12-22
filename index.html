@@ -586,9 +586,14 @@
 
   /* Motion: 10K scroll. A 4px marigold line under the sticky nav; the markup is added by script, so nothing shows without JS */
   .km{position:absolute;left:0;right:0;top:100%;height:4px;background:var(--paper-2);pointer-events:none;z-index:1}
+  .km i{pointer-events:none}
   .km i{position:absolute;inset:0 auto 0 0;width:0;background:var(--marigold);border-right:2px solid var(--ink)}
-  .km-l{position:absolute;top:9px;right:max(28px,calc((100% - 1120px) / 2 + 28px));font-size:12px;font-weight:600;line-height:1.4;white-space:nowrap;color:var(--muted);background:rgba(238,240,234,.94);padding:2px 8px;border-radius:999px;border:1px solid var(--line);font-variant-numeric:tabular-nums;opacity:0}
-  .km-l.on{opacity:1}
+  .km-l{pointer-events:none;text-decoration:none;position:absolute;top:9px;right:max(28px,calc((100% - 1120px) / 2 + 28px));font-size:12px;font-weight:600;line-height:1.4;white-space:nowrap;color:var(--muted);background:rgba(238,240,234,.94);padding:2px 8px;border-radius:999px;border:1px solid var(--line);font-variant-numeric:tabular-nums;opacity:0}
+  .km-l.on{opacity:1;pointer-events:auto;cursor:pointer}
+  .km-l.on:hover{background:var(--ink);color:var(--marigold)}
+  .km-l:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+  #running{transition:box-shadow .3s,border-color .3s,background-color .3s}
+  #running.spot{border-color:var(--ink);background:#FBEFD2;box-shadow:0 0 0 3px var(--marigold)}
   .km-l.done{background:var(--marigold);color:var(--ink);border-color:var(--ink)}
   @media (prefers-reduced-motion:no-preference){.km-l{transition:opacity .2s,background-color .3s,color .3s,border-color .3s}}
   @media (max-width:960px){.nav ul{z-index:2}}
@@ -1220,7 +1225,7 @@
       <p class="lifeintro">Lifting, running, food and travel. Training and product work teach the same lesson: small, consistent reps beat big bursts, and you only improve what you measure.</p>
       <ul class="life" data-fold="What I do">
         <li><span class="ic"><svg class="icon"><use href="#i-dumbbell"/></svg></span><span><b>Weight training</b><span>Progressive overload, tracked every session</span></span></li>
-        <li><span class="ic"><svg class="icon"><use href="#i-run"/></svg></span><span><b>Running</b><span>Early miles, clear head. Currently running a 10K in 78 minutes.</span></span></li>
+        <li id="running"><span class="ic"><svg class="icon"><use href="#i-run"/></svg></span><span><b>Running</b><span>Early miles, clear head. Currently running a 10K in 78 minutes.</span></span></li>
         <li><span class="ic"><svg class="icon"><use href="#i-food"/></svg></span><span><b>Food</b><span>Trying new dishes, experimenting with flavours, and cooking now and then</span></span></li>
         <li><span class="ic"><svg class="icon"><use href="#i-plane"/></svg></span><span><b>Travel</b><span>Always planning the next trip. I bring back a shot glass from every new country I visit.</span></span></li>
       </ul>
@@ -1548,8 +1553,8 @@
     var nav = document.querySelector('.nav');
     if (!nav) return;
     var km = document.createElement('div');
-    km.className = 'km'; km.setAttribute('aria-hidden', 'true');
-    km.innerHTML = '<i></i><span class="km-l">10K completed in 78 mins</span>';
+    km.className = 'km';
+    km.innerHTML = '<i aria-hidden="true"></i><a class="km-l" href="#running" tabindex="-1" aria-hidden="true">10K completed in 78 mins</a>';
     nav.appendChild(km);
     var bar = km.firstChild, lbl = km.lastChild, queued = false, shown = '';
     function upd(){
@@ -1560,8 +1565,23 @@
       if (text !== shown) { lbl.textContent = shown = text; }
       lbl.classList.toggle('done', done);
       lbl.classList.toggle('on', done);
+      lbl.tabIndex = done ? 0 : -1;
+      if (done) lbl.removeAttribute('aria-hidden'); else lbl.setAttribute('aria-hidden', 'true');
     }
     function req(){ if (!queued) { queued = true; requestAnimationFrame(upd); } }
+    // Clicking the label goes to Off the clock and highlights Running
+    lbl.addEventListener('click', function(e){
+      var run = document.getElementById('running');
+      if (!run) return;
+      e.preventDefault();
+      var list = run.closest('.fold');
+      if (list && !list.classList.contains('show')) { var b = list.previousElementSibling; if (b && b.classList.contains('fold-btn')) b.click(); }
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      run.scrollIntoView({block: 'center', behavior: calm ? 'auto' : 'smooth'});
+      run.classList.remove('spot'); void run.offsetWidth; run.classList.add('spot');
+      clearTimeout(run._spot); run._spot = setTimeout(function(){ run.classList.remove('spot'); }, 4000);
+      history.replaceState(null, '', '#life');
+    });
     window.addEventListener('scroll', req, {passive: true});
     window.addEventListener('resize', req);
     upd();
