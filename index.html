@@ -129,7 +129,7 @@
   .pts li{display:grid;grid-template-columns:76px 1fr;gap:10px}
   .pts b{font-weight:600}
   .pm{display:flex;flex-direction:column;align-items:flex-end;text-align:right;border-left:1px dashed var(--line);padding-left:24px;min-height:100%}
-  .pm .num{font-family:var(--serif);font-size:52px;line-height:1;background:linear-gradient(transparent 62%,var(--marigold) 62%,var(--marigold) 92%,transparent 92%);padding:0 4px}
+  .pm .num{font-family:var(--serif);font-size:52px;line-height:1;background:linear-gradient(var(--marigold),var(--marigold)) no-repeat 0 77%/100% 30%;padding:0 4px}
   .pm .num.nowrap{white-space:nowrap;font-size:40px}
   .pm .metric{font-size:14px;color:var(--muted);margin:8px 0 18px}
   .pm .metric2{font-size:14px;color:var(--muted);margin:-8px 0 18px;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
@@ -323,13 +323,13 @@
   .next h3{font-size:23px;margin:0}
   /* Contact */
   .contact{background:var(--ink);color:var(--paper);padding:80px 0 40px;margin-top:20px}
-  .contact h2{font-size:clamp(34px,4.6vw,56px);max-width:18ch;margin-bottom:28px}
+  .contact h2{font-size:clamp(34px,4.6vw,56px);max-width:21ch;margin-bottom:28px}
   .roles{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
   .roles .lbl{font-size:14px;font-weight:600;margin-right:4px}
   .roles .chip{font-size:14px;font-weight:500;padding:4px 12px;border-radius:999px;white-space:nowrap}
-  .contact .roles{margin:-12px 0 26px}
-  .contact .roles .lbl{color:#8E9B93}
-  .contact .roles .chip{border:1px solid #56625B;color:var(--paper)}
+  #next .roles{margin-top:20px}
+  #next .roles .lbl{color:var(--muted)}
+  #next .roles .chip{background:var(--card);border:1px solid var(--line);color:var(--ink)}
   .contact .pill{border-color:var(--paper);color:var(--paper)}
   .contact .actions{gap:6px}
   .contact .actions .pill{padding:10px 13px;gap:6px;font-size:14.5px;white-space:nowrap}
@@ -487,7 +487,7 @@
     .roles{gap:6px}
     .roles .lbl{width:100%;font-size:13.5px}
     .roles .chip{font-size:13.5px;padding:3px 10px}
-    .contact .roles{margin:-14px 0 22px}
+    #next .roles{margin-top:16px}
     span.m-only{display:inline!important}
     .wins li > span.m-only{display:block!important}
     a.pill.m-only{display:inline-flex!important}
@@ -573,7 +573,18 @@
     .stats b{font-size:21px;white-space:nowrap}
     .dlg h2{font-size:28px}
   }
+
+  /* Signature highlighter: one marigold marker for the headline and the big metrics */
+  .hl{background:linear-gradient(var(--marigold),var(--marigold)) no-repeat 0 86%/100% 32%;padding:0 2px;margin:0 -2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  ::selection{background:var(--marigold);color:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .js .hl{background-size:0% 32%;transition:background-size .9s cubic-bezier(.5,0,.2,1) .5s}
+    .js .pm .num{background-size:0% 30%;transition:background-size .9s cubic-bezier(.5,0,.2,1) .2s}
+    .js .is-in .hl{background-size:100% 32%}
+    .js .is-in .pm .num{background-size:100% 30%}
+  }
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -635,7 +646,7 @@
       </div>
       <div>
         <div class="role">Technical Product Manager, Bengaluru</div>
-        <h1>I turn complex business workflows into products people actually use.</h1>
+        <h1>I turn complex business workflows into <span class="hl">products people actually use.</span></h1>
         <p class="lede"><b>7.5 years in B2B SaaS and enterprise tech</b>, at a Big Four firm, a 9,000-person tech company and a Salesforce partner building its own products. Most of my work is in <b>insurance and media</b>. Engineer turned PM.</p>
         <ul class="degrees">
           <li><svg class="icon"><use href="#i-cap"/></svg><b>MBA</b> IIM Ahmedabad</li>
@@ -1215,6 +1226,7 @@
         <h3>Hands-on AI</h3>
       </li>
     </ul>
+    <div class="roles" id="roles"><span class="lbl">Roles I'm open to</span><span class="chip">Product Manager</span><span class="chip">Technical Product Manager</span><span class="chip">AI Product Manager</span></div>
   </div>
 </section>
 
@@ -1223,8 +1235,7 @@
 <!-- CONTACT -->
 <div class="contact" id="contact">
   <div class="wrap">
-    <h2>Hiring a product manager? Let's talk.</h2>
-    <div class="roles" id="roles"><span class="lbl">Roles I'm open to</span><span class="chip">Product Manager</span><span class="chip">Technical Product Manager</span><span class="chip">AI Product Manager</span></div>
+    <h2>Hiring a product manager or just want to say hello? Let's talk.</h2>
     <div class="actions">
       <a class="pill dark" href="mailto:mayank.jaggi20@gmail.com"><svg class="icon"><use href="#i-mail"/></svg>mayank.jaggi20@gmail.com</a>
       <a class="pill" href="https://linkedin.com/in/jaggimayank" target="_blank" rel="noopener"><svg class="icon"><use href="#i-ext"/></svg>linkedin.com/in/jaggimayank</a>
@@ -1447,6 +1458,15 @@
     });
     card.classList.add('can-fold'); card.appendChild(b);
   });
+  // Highlighter draws in when the hero or a product card comes into view
+  (function(){
+    var els = document.querySelectorAll('.hero, .prow');
+    if (!('IntersectionObserver' in window)) { els.forEach(function(e){ e.classList.add('is-in'); }); return; }
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+    }, {threshold: 0.35});
+    els.forEach(function(e){ io.observe(e); });
+  })();
   // Phone and tablet menu
   (function(){
     var btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
