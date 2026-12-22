@@ -2,7 +2,7 @@
 
 Personal portfolio of Mayank Jaggi, Technical Product Manager (B2B SaaS, GenAI, enterprise workflows).
 
-A single static page: `index.html`, with `mayank.jpg` and `resume.pdf`. No build step.
+A single static page: `index.html`, with `mayank.jpg` and `MayankJaggi_PM_Resume.pdf`. No build step.
 
 ## Updating logos
 
