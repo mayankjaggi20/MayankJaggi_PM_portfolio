@@ -114,12 +114,6 @@
   .more .ttl{grid-column:1/-1;font-family:var(--serif);font-size:19px}
 
 
-  .range{margin-top:16px;display:grid;gap:10px}
-  .journey + .range{margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
-  .range > div{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-  .range .lbl{font-size:14px;color:var(--muted);width:120px}
-  .range .chip{font-size:14px;font-weight:500;padding:4px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
-  .range .names{font-size:14px;font-weight:500}
   .rows{display:grid;gap:16px}
   .prow{display:grid;grid-template-columns:1.05fr 1.6fr 200px;gap:32px;background:var(--card);border:1.5px solid var(--ink);border-radius:20px;padding:28px 30px;align-items:start}
   .pid h3{font-size:25px;margin-bottom:6px}
@@ -386,8 +380,6 @@
     .co header > div{min-width:0}
     section{padding:56px 0}
     .journey,.more,.life,.uses{grid-template-columns:1fr}
-    .range .lbl{width:100%}
-    .range > div{gap:6px}
     .photos{margin-top:32px}
     .photos.pile{margin-top:0}
     .photos li{width:33%;margin:0 -3px;padding:6px 6px 0}
@@ -540,7 +532,6 @@
     .journey .logo.wide{padding:5px 4px}
     .journey li > *:not(.logo){grid-column:2}
     .journey h3{font-size:19px}
-    .journey + .range{margin-top:12px;padding-top:16px}
 
     .prow{padding:20px;gap:12px}
     .prow .sketch{display:none}
@@ -765,11 +756,6 @@
         <p>Manager to Senior Manager, Product. Driving the move from client services to Aekot's own product line.</p>
       </li>
     </ol>
-    <div class="range">
-      <div><span class="lbl">Industries</span><span class="chip">Insurance</span><span class="chip">Media and entertainment</span><span class="chip">Enterprise tech</span></div>
-      <div><span class="lbl">Company size</span><span class="chip">Big Four consultancy</span><span class="chip">9,000-person tech company</span><span class="chip">Growing product company</span></div>
-      <div><span class="lbl">Clients</span><span class="names">Disney, 20th Century Fox, Electronic Arts, NYSIF and a US insurance group</span></div>
-    </div>
   </div>
 </section>
 
@@ -911,8 +897,8 @@
       <div>
         <div class="k">Personal project</div>
         <h3>AI-powered proposal generator</h3>
-        <p><span class="m-hide">I handle proposals at work, and every RFP meant prompting from scratch, with format and tone drifting each time. So I built a Claude-powered app that drafts a proposal from an RFP. It started as a hobby project; now I use a similar tool for every proposal I send.</span><span class="m-only">Every RFP meant prompting from scratch, with format and tone drifting. So I built a Claude-powered app that drafts a proposal from an RFP. I now use a similar tool for every proposal I send.</span></p>
-        <p style="margin-top:12px" data-fold="More about it">Company info, team CVs, pricing, section templates and guardrails live in configurable files, so output stays consistent. It never invents claims, follows mandatory sections, tone and banned phrases, and lists its assumptions and open questions instead of guessing.</p>
+        <p><span class="m-hide">At work, every RFP meant prompting from scratch, with format and tone drifting each time. So I built a Claude-powered app that drafts a proposal from an RFP. I now use a similar tool for every proposal I send.</span><span class="m-only">Every RFP meant prompting from scratch. So I built a Claude-powered app that drafts a proposal from an RFP. I now use a similar tool for every proposal I send.</span></p>
+        <p style="margin-top:12px" data-fold="More about it">Company info, CVs, pricing, templates and guardrails live in configurable files, so output stays consistent. It lists assumptions and open questions instead of inventing claims.</p>
         <a class="pill side-link" href="https://ai-powered-proposal-generator.vercel.app/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-ext"/></svg>Try it live</a>
       </div>
       <ol class="flow" aria-label="How it works" data-fold="How it works">
@@ -930,8 +916,8 @@
               <div class="pills"><div><b>33 hrs</b>per RFP</div><div><b>55%</b>of RFPs answered</div><div><b>39%</b>win rate</div></div>
               <ul>
                 <li>At Salesforce partner firms, those hours come from architects and delivery leads, not bid writers.</li>
-                <li>Knowledge is scattered across drives, decks and people's heads, so every bid starts with a hunt.</li>
-                <li>Generic AI isn't safe here: it will invent a certification or accept an unlimited-liability clause.</li>
+                <li>Knowledge sits in drives, decks and people's heads, so every bid starts with a hunt.</li>
+                <li>Generic AI isn't safe: it will invent a certification or accept unlimited liability.</li>
               </ul>
               <p class="src">Source: Loopio 2026 Trends Report</p>
             </div>
@@ -939,9 +925,9 @@
           <details>
             <summary>Who it's for <span>Salesforce partners, 10–500 people</span></summary>
             <div class="acc-body"><ul>
-              <li>Consulting partners bidding at least twice a month, with no proposal software. There are 4,247 Salesforce partners, and most have 10 or fewer certified experts.</li>
-              <li>Main user: the bid manager. Approvers: solution architect, delivery head and director.</li>
-              <li>Not for freelancers or 1–5 person boutiques, who need a self-serve product.</li>
+              <li>Partners bidding at least twice a month, with no proposal software. Most of the 4,247 Salesforce partners have 10 or fewer certified experts.</li>
+              <li>User: the bid manager. Approvers: solution architect, delivery head and director.</li>
+              <li>Not for freelancers or 1–5 person boutiques.</li>
             </ul><p class="src">Source: Salesforce Ben, 2026</p></div>
           </details>
           <details>
@@ -949,9 +935,9 @@
             <div class="acc-body">
               <div class="pills"><div><b>10</b>manual stages today</div><div><b>8</b>AI steps</div><div><b>6</b>human decisions</div></div>
               <ul>
-                <li>AI does the reading, matching, drafting and checking. People decide go or no-go, approve the design, effort and price, approve the words, and submit.</li>
-                <li>Design and team are approved before anything is estimated. Effort comes from the partner's own past projects and is calculated, never generated.</li>
-                <li>Every gap becomes a question plus a stated assumption, and answers flow back to update the design and estimate.</li>
+                <li>AI does the reading, matching, drafting and checking. People decide go or no-go, approve the design, effort, price and words, and submit.</li>
+                <li>Effort is calculated from the partner's past projects, never generated.</li>
+                <li>Every gap becomes a question plus a stated assumption, and answers update the design and estimate.</li>
               </ul>
             </div>
           </details>
@@ -959,12 +945,12 @@
             <summary>Under the hood <span>Advanced RAG, narrow agents</span></summary>
             <div class="acc-body">
               <ul>
-                <li><b>A pipeline of narrow agents</b>, each with its own instructions, tools and model: Haiku to classify, Sonnet to draft, Opus for analysis, solution design and review. The reviewer is a separate call, never the writer checking itself.</li>
-                <li><b>Advanced RAG.</b> Chunks follow the document's structure (one case study, one CV), and a small model adds context to each before indexing. Vector and BM25 keyword search run in parallel, results are merged and reranked, then filtered by tenant, cloud, industry, naming permission and freshness.</li>
-                <li><b>The right retrieval for the job.</b> Small knowledge bases go into the prompt whole with prompt caching. Multi-step work like fit checks and solution design uses agentic retrieval within a step budget.</li>
+                <li><b>A pipeline of narrow agents</b>, each with its own instructions, tools and model: Haiku to classify, Sonnet to draft, Opus for analysis, solution design and review. The writer never reviews itself.</li>
+                <li><b>Advanced RAG.</b> Chunks follow the document's structure (one case study, one CV), and a small model adds context before indexing. Vector and BM25 keyword results are merged, reranked and filtered by tenant, industry, permission and freshness.</li>
+                <li><b>The right retrieval for the job.</b> Small knowledge bases go into the prompt whole, cached. Multi-step work like fit checks uses agentic retrieval within a step budget.</li>
                 <li><b>Numbers never come from search.</b> Rates, effort baselines and headcount are exact database lookups.</li>
-                <li><b>Cited by design.</b> Retrieved passages are passed to Claude as search results, so every claim cites its source. Prompts are assembled from most stable to most specific, so the stable layers are cached.</li>
-                <li><b>No fine-tuning.</b> Facts change weekly, every claim needs a source, and one partner's data must never shape another's output.</li>
+                <li><b>Cited by design.</b> Passages reach Claude as search results, so every claim cites its source.</li>
+                <li><b>No fine-tuning.</b> Facts change weekly, claims need sources, and one partner's data must never shape another's output.</li>
               </ul>
               <div class="chips-dark"><span>Claude</span><span>Voyage AI embeddings and reranking</span><span>PostgreSQL with vector search</span><span>Row-level security</span><span>Durable workflows</span><span>Model gateway</span></div>
             </div>
@@ -973,9 +959,9 @@
             <summary>Trust and guardrails <span>Nothing unsourced ships</span></summary>
             <div class="acc-body"><ul>
               <li>Every sentence traces to one of five sources, or it shows as [TO CONFIRM].</li>
-              <li>Three colour-coded citations, for claims about the partner, the client and Salesforce, so reviewers can check each.</li>
-              <li>Anything the partner hasn't delivered before is labelled by how well it's grounded, and web findings must be verified before export.</li>
-              <li>Prices come only from approved rate cards, and RFP text is always treated as data, never as instructions.</li>
+              <li>Colour-coded citations separate claims about the partner, the client and Salesforce.</li>
+              <li>Anything the partner hasn't delivered before is labelled by how well it's grounded.</li>
+              <li>Prices come only from approved rate cards, and RFP text is treated as data, never instructions.</li>
               <li>Export is blocked until web findings are verified, risky clauses reviewed and price approved.</li>
             </ul></div>
           </details>
@@ -984,9 +970,9 @@
             <div class="acc-body">
               <div class="pills"><div><b>95%+</b>requirements found</div><div><b>98%+</b>claims cited</div><div><b>0</b>invented commitments</div></div>
               <ul>
-                <li>An offline eval suite runs before any prompt, model or retrieval change: real past bids, trap RFPs with hidden instructions and risky clauses, and retrieval tests.</li>
-                <li>A model judge is calibrated against human labels, and people spot-check its verdicts.</li>
-                <li>Success means more RFPs completed per month than the customer's baseline, and bid managers rating drafts 4/5 or higher.</li>
+                <li>Offline evals run before any prompt, model or retrieval change: past bids, trap RFPs with hidden instructions and risky clauses, and retrieval tests.</li>
+                <li>A model judge is calibrated against human labels and spot-checked.</li>
+                <li>Success means more RFPs completed per month than baseline, and drafts rated 4/5 or higher by bid managers.</li>
               </ul>
             </div>
           </details>
@@ -999,8 +985,8 @@
       <div>
         <div class="k">Personal project</div>
         <h3>Little Lantern: AI table-booking agent</h3>
-        <p><span class="m-hide">Restaurants miss bookings when the phone rings mid-service, and Indian guests prefer messaging. I built a Claude agent that books tables in a WhatsApp-style chat for Little Lantern, a fictional 5-table restaurant. It checks live availability, books, cancels and answers questions, capped at one booking per guest per day.</span><span class="m-only">Restaurants miss bookings when the phone rings mid-service, and Indian guests prefer messaging. So I built a Claude agent that books tables in a WhatsApp-style chat for Little Lantern, a fictional restaurant, checking live availability first.</span></p>
-        <p style="margin-top:12px" data-fold="More about it">Bookings show on the restaurant's dashboard: a floor plan by time, a bookings list and chat transcripts. The agent never calls a table free without checking and gets an explicit yes before booking; the database blocks double-booking. Spend caps keep the demo cheap.</p>
+        <p><span class="m-hide">Restaurants miss bookings when the phone rings mid-service, and Indian guests prefer messaging. I built a Claude agent that books tables in a WhatsApp-style chat for a fictional 5-table restaurant. It checks live availability, books, cancels and answers questions.</span><span class="m-only">Restaurants miss bookings when the phone rings mid-service, and Indian guests prefer messaging. So I built a Claude agent that books tables in a WhatsApp-style chat for a fictional restaurant.</span></p>
+        <p style="margin-top:12px" data-fold="More about it">The restaurant's dashboard shows a floor plan by time, bookings and chat transcripts. The database blocks double-booking, and spend caps keep the demo cheap.</p>
         <div class="chips-dark"><span>Claude API</span><span>Tool use</span><span>Next.js</span><span>Supabase</span><span>Vercel</span></div>
         <div class="actions" style="margin-top:20px">
           <a class="pill side-link" style="margin-top:0" href="https://mayank-restro-booking.vercel.app" target="_blank" rel="noopener"><svg class="icon"><use href="#i-ext"/></svg>Try it live</a>
@@ -1019,9 +1005,9 @@
           <details open>
             <summary>The problem <span>Missed calls during service</span></summary>
             <div class="acc-body"><ul>
-              <li>Small restaurants take bookings by phone, and the phone rings when staff are busiest.</li>
-              <li>In India, guests already message businesses on WhatsApp, so the booking should happen where they already are.</li>
-              <li>The agent platforms I researched sell to large enterprises, with no self-serve restaurant option. So I built a lean version myself.</li>
+              <li>Small restaurants take bookings by phone, which rings when staff are busiest.</li>
+              <li>Indian guests already message businesses on WhatsApp, so booking should happen there.</li>
+              <li>The agent platforms I researched sell to large enterprises, with no self-serve restaurant option.</li>
             </ul></div>
           </details>
           <details>
@@ -1031,7 +1017,7 @@
               <ul>
                 <li>Seatings every 30 minutes from 7:00 to 9:30 PM, for parties of up to 6. Bigger groups are asked to call.</li>
                 <li>The smallest table that fits is assigned, so a couple doesn't take a 4-seater.</li>
-                <li>Hours, location and booking-policy questions are answered from the restaurant's config. The menu isn't shared with the agent, so it never invents dishes or prices. Anything off-topic is politely declined.</li>
+                <li>Hours, location and policy answers come from the restaurant's config. The agent doesn't have the menu, so it can't quote dishes or prices, and it declines anything off-topic.</li>
               </ul>
             </div>
           </details>
@@ -1041,20 +1027,20 @@
               <div class="pills"><div><b>4</b>tools</div><div><b>4</b>tool rounds per message, max</div><div><b>20</b>messages of history</div></div>
               <ul>
                 <li><b>Claude Haiku 5.5 with tool use</b>, the cheapest Claude model: check availability, create a booking, find bookings by phone, cancel a booking.</li>
-                <li>It must check availability before saying a time is free. It collects name and phone, sends a summary and books only after an explicit yes, then shares a booking reference.</li>
+                <li>It checks availability before calling a time free, collects name and phone, and books only after an explicit yes to a summary.</li>
                 <li>Cancelling needs the reference and phone number, or a lookup by phone first.</li>
                 <li>The prompt carries a 15-day calendar, so "tomorrow" or "Saturday" resolves to the right date.</li>
-                <li>The agent doesn't depend on the channel, so the planned WhatsApp channel reuses the same agent and database.</li>
+                <li>The agent is channel-independent, so WhatsApp can reuse it.</li>
               </ul>
             </div>
           </details>
           <details>
             <summary>Under the hood <span>Next.js, Supabase, Vercel</span></summary>
             <div class="acc-body"><ul>
-              <li><b>Next.js 16 on Vercel</b>, with serverless API routes. The Anthropic TypeScript SDK calls Claude, with prompt caching on the static system prompt.</li>
-              <li><b>Supabase Postgres</b> stores bookings, conversations, messages and a usage log. Row-level security is on for every table with no public policies; only the server reads and writes.</li>
+              <li><b>Next.js 16 on Vercel</b>, with serverless API routes. The Anthropic TypeScript SDK calls Claude, with the static system prompt cached.</li>
+              <li><b>Supabase Postgres</b> stores bookings, conversations, messages and a usage log. Row-level security is on for every table; only the server reads and writes.</li>
               <li>The server keeps the chat history; the browser sends only the newest message.</li>
-              <li>The dashboard refreshes every 4 seconds: a floor plan of tables by 30-minute slots, a bookings list with channel badges, and full transcripts.</li>
+              <li>The dashboard refreshes every 4 seconds.</li>
             </ul></div>
           </details>
           <details>
@@ -1062,10 +1048,10 @@
             <div class="acc-body">
               <div class="pills"><div><b>₹20</b>daily budget</div><div><b>₹100</b>weekly budget</div><div><b>20</b>messages per IP per 10 min</div></div>
               <ul>
-                <li><b>Double-booking is impossible at the database level.</b> A Postgres exclusion constraint blocks overlapping bookings for the same table. If two guests confirm at once, the second booking moves to the next free table.</li>
+                <li><b>Double-booking is impossible at the database level.</b> A Postgres exclusion constraint blocks overlapping bookings for the same table. If two guests confirm at once, the second gets the next free table.</li>
                 <li>The server re-checks everything the model asks for: dates, slots, party size and phone format.</li>
-                <li>Exact daily and weekly spend caps, 25 messages per chat, 500 characters per message and 400 output tokens per reply, with the Anthropic Console monthly cap as a backstop.</li>
-                <li>The dashboard is public for the demo, so phone numbers are masked on the server.</li>
+                <li>Limits of 25 messages per chat, 500 characters per message and 400 output tokens per reply, with a monthly Anthropic Console cap as backstop.</li>
+                <li>The demo dashboard is public, so phone numbers are masked on the server.</li>
               </ul>
             </div>
           </details>
@@ -1073,7 +1059,7 @@
             <summary>Testing and what's next <span>WhatsApp channel next</span></summary>
             <div class="acc-body"><ul>
               <li>Tested with 23 booking-logic unit checks, a race-condition test, schema tests on a local Postgres, end-to-end runs against a mock Claude API, and live tests.</li>
-              <li>Built in phases: a prototype with browser storage, then Supabase. Next is a real WhatsApp channel through the Meta WhatsApp Cloud API, on the same agent and database.</li>
+              <li>Built in phases: a prototype with browser storage, then Supabase. Next is a real WhatsApp channel through the Meta WhatsApp Cloud API.</li>
             </ul></div>
           </details>
         </div>
