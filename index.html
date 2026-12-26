@@ -63,6 +63,7 @@
   .hero h1{font-size:clamp(36px,5vw,60px);letter-spacing:-.01em;max-width:17ch}
   .hero .lede{font-size:19px;color:var(--muted);max-width:58ch;margin:22px 0 28px}
   .hero .lede b{color:var(--ink);font-weight:600}
+  .hero .motto{font-family:var(--serif);font-size:18px;line-height:1.4;margin:0 0 26px}
   .actions{display:flex;flex-wrap:wrap;gap:10px}
   .hero .actions{gap:6px}
   .hero .actions .pill{padding:10px 13px;gap:6px;font-size:14.5px;white-space:nowrap}
@@ -226,6 +227,17 @@
   .dots button:focus-visible{outline:2px solid var(--cobalt);border-radius:6px}
   .quote cite{display:block;font-family:var(--sans);font-style:normal;font-size:14px;color:var(--muted);margin-top:8px}
   .award{margin-top:16px;align-self:flex-start;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--marigold)}
+  /* Under the hood: technical work at Deloitte and Akamai */
+  .tech{margin-top:44px}
+  .tech h3.sub{margin-bottom:4px}
+  .tech-intro{color:var(--muted);margin-bottom:18px}
+  .builds{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .builds li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;display:flex;flex-direction:column}
+  .builds .org{font-size:14px;color:var(--muted)}
+  .builds h4{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.2;margin:2px 0 8px}
+  .builds p{font-size:15px;color:var(--muted);margin:0 0 16px}
+  .builds p b{color:var(--ink);font-weight:600}
+  .builds .tags{margin-top:auto}
   /* Side project */
   .side{background:var(--ink);color:var(--paper);border-radius:22px;padding:40px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
   .side .k{font-size:14px;color:var(--marigold);font-weight:600;margin-bottom:8px}
@@ -338,8 +350,8 @@
   .contact footer{margin-top:64px;padding-top:20px;border-top:1px solid #3A4740;font-size:14px;color:#8E9B93;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
   @media (prefers-reduced-motion:no-preference){
-    .hero .portrait,.hero h1,.hero .lede,.hero .actions{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
-    .hero h1{animation-delay:.06s}.hero .lede{animation-delay:.12s}.hero .actions{animation-delay:.18s}
+    .hero .portrait,.hero h1,.hero .lede,.hero .motto,.hero .actions{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+    .hero h1{animation-delay:.06s}.hero .lede,.hero .motto{animation-delay:.12s}.hero .actions{animation-delay:.18s}
     .portrait .tag{animation:pop .5s .75s cubic-bezier(.3,1.6,.5,1) both}
     @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
     @keyframes pop{from{opacity:0;transform:rotate(-5deg) scale(.6)}to{opacity:1;transform:rotate(-5deg) scale(1)}}
@@ -515,6 +527,11 @@
     .hero h1{font-size:33px}
     .hero .lede{font-size:17px;margin:14px 0 20px}
     .hero .actions .pill{min-height:44px}
+    .hero .motto{font-size:17px;margin-bottom:20px}
+    .tech{margin-top:28px}
+    .tech-intro{margin-bottom:6px}
+    .builds{grid-template-columns:1fr;gap:12px}
+    .builds li{padding:18px 20px}
 
     .journey{gap:0}
     .journey li{display:grid;grid-template-columns:96px 1fr;column-gap:14px;padding:14px 0;border-top:1px solid var(--line)}
@@ -685,6 +702,7 @@
           <li><svg class="icon"><use href="#i-cap"/></svg><b>MBA</b> IIM Ahmedabad</li>
           <li><svg class="icon"><use href="#i-cap"/></svg><b>B.Tech Computer Science</b> VIT Vellore</li>
         </ul>
+        <p class="motto">“Student of life, student for life”</p>
         <div class="actions">
           <a class="pill dark" href="mailto:mayank.jaggi20@gmail.com"><svg class="icon"><use href="#i-mail"/></svg>Email me</a>
           <a class="pill m-hide" href="https://linkedin.com/in/jaggimayank" target="_blank" rel="noopener"><svg class="icon"><use href="#i-ext"/></svg>LinkedIn</a>
@@ -1157,6 +1175,36 @@
         <div class="award">One-Akamai Award (2023)</div>
       </article>
     </div>
+    <div class="tech">
+      <h3 class="sub">Under the hood</h3>
+      <p class="tech-intro">The systems and technical calls behind that work.</p>
+      <ul class="builds" data-fold="See the technical work">
+        <li>
+          <span class="org">Deloitte, for NYSIF</span>
+          <h4>Integration framework</h4>
+          <p>Led the Salesforce integration team and created a framework that streamlined how integrations were built. It cut integration development time by <b>35%</b> and saved 10 person-days.</p>
+          <div class="tags"><span>Salesforce</span><span>Integration design</span><span>Reusable framework</span></div>
+        </li>
+        <li>
+          <span class="org">Akamai</span>
+          <h4>Incident automation API</h4>
+          <p>Started and led the build of a secure MuleSoft API that raises a ticket the moment a monitored system fails. Led <b>4 developers</b> in setting up its source control and deployment pipelines.</p>
+          <div class="tags"><span>MuleSoft</span><span>API</span><span>Service Cloud</span><span>Deployment pipelines</span></div>
+        </li>
+        <li>
+          <span class="org">Deloitte, for Disney</span>
+          <h4>Legacy data integrations</h4>
+          <p>Owned the integrations that feed data from <b>8 legacy systems</b> into one Salesforce app automatically. Also moved promotional budgeting from spreadsheets to Salesforce.</p>
+          <div class="tags"><span>Data integration</span><span>Salesforce</span><span>Legacy systems</span></div>
+        </li>
+        <li>
+          <span class="org">Deloitte, new clients</span>
+          <h4>Solution design before the deal</h4>
+          <p>Wrote roadmaps for new engagements that helped win <b>$2M</b> in deals, and designed solutions for RFPs worth $1M. For Electronic Arts, led the feasibility analysis for its 50x scale-up.</p>
+          <div class="tags"><span>Feasibility</span><span>Solution design</span><span>RFPs</span></div>
+        </li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -1261,7 +1309,7 @@
         <h3>Hands-on AI</h3>
       </li>
     </ul>
-    <div class="roles" id="roles"><span class="lbl">Roles I'm open to</span><span class="chip">Product Manager</span><span class="chip">Technical Product Manager</span><span class="chip">AI Product Manager</span></div>
+    <div class="roles" id="roles"><span class="lbl">Roles I'm open to</span><span class="chip">Product Manager</span><span class="chip">Technical Product Manager</span><span class="chip">AI Product Manager</span><span class="chip">Forward Deployed Product Manager</span></div>
   </div>
 </section>
 
@@ -1513,7 +1561,7 @@
   (function(){
     if (calm) return;
     var last = null, k = 0;
-    document.querySelectorAll('main .head, .prow, .more, .side, .take, .co, .uses > li, .note, .next > li, .roles').forEach(function(el){
+    document.querySelectorAll('main .head, .prow, .more, .side, .take, .co, .builds > li, .uses > li, .note, .next > li, .roles').forEach(function(el){
       if (el.getBoundingClientRect().top < window.innerHeight || !el.offsetParent) return;
       k = el.parentElement === last ? Math.min(k + 1, 3) : 0; last = el.parentElement;
       el.style.setProperty('--rv-d', (k * 60) + 'ms');
